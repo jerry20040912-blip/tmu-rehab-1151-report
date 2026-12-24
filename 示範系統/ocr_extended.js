@@ -11,39 +11,29 @@
       desc: '上傳手寫初評表、巴氏量表、IADL 或特殊事件紀錄照片／PDF，自動建立或更新個案系統 JSON。',
       ledger: null,
     },
-    signin_sheet: {
-      title: '✍️ 2. 紙本簽到表（附件 7／附件 8）掃描反推點名',
-      desc: 'AI 自動檢查每個簽名格是否真的有手寫簽名，核對後一鍵寫入出席統計系統與復健計畫場次。',
-      ledger: null,
-    },
-    hydration_dispatch: {
-      title: '💧 3. 當日水分攝取表 ／ 照管中心派案單',
-      desc: '自動判斷為飲水血壓表（拆分寫入各個案當日事件）或照管派案單（一鍵建立新案）。',
-      ledger: null,
-    },
     invoice_voucher: {
-      title: '🧾 4. 紙本發票／收據掃描 → 自動填「北醫大零用金應付憑單」',
+      title: '🧾 2. 紙本發票／收據掃描 → 自動填「北醫大零用金應付憑單」',
       desc: '一次可拍多張發票或上傳電子發票 PDF，自動拆算未稅額／稅額，並直接套版匯出官方應付憑單 Excel！',
       ledger: 'vouchers',
       ledgerTitle: '🧾 已掃描發票與零用金憑證帳冊',
       ledgerSub: '按右側「📥 匯出官方 Excel」將直接套入《北醫大健康股份有限公司應付憑單》正式格式（超過 9 筆自動分頁）',
     },
     ltc_credit: {
-      title: '🎓 5. 長照繼續教育認證時數證書 → 自動累計 120 積分',
+      title: '🎓 3. 長照繼續教育認證時數證書 → 自動累計 120 積分',
       desc: '上傳 PDF 證書或學習歷程截圖，自動辨識積分分類（專業／品質／倫理／法規／消防／感控／原民／多元）並計算 120 積分差額。',
       ledger: 'credits',
       ledgerTitle: '🎓 工作人員長照繼續教育 120 積分總覽與證書明細',
       ledgerSub: '自動統計每位同仁距離 120 積分換照還差幾點，支援一鍵匯出雙分頁統計 Excel',
     },
     asset_quote: {
-      title: '📦 6. 廠商報價單／出貨單／財產標籤 → 場館財產清冊',
+      title: '📦 4. 廠商報價單／出貨單／財產標籤 → 場館財產清冊',
       desc: '上傳報價單 PDF 或器材照片，自動解析品名、型號、數量、單價、總金額並匯出場館財產清冊 Excel。',
       ledger: 'assets',
       ledgerTitle: '📦 自立賦能健康館財產與採購物品清冊',
       ledgerSub: '自動合計總採購金額，支援一鍵匯出財產清冊 Excel',
     },
     hr_slip: {
-      title: '🕒 7. 員工加班單／請假單／出勤簽到表掃描統計',
+      title: '🕒 5. 員工加班單／請假單／出勤簽到表掃描統計',
       desc: '拍照或上傳員工加班單／請假單／出勤表，自動累計每月加班與各假別時數並匯出 Excel。',
       ledger: 'hrLogs',
       ledgerTitle: '🕒 員工出勤／加班／請假單統計明細',
@@ -178,74 +168,7 @@
       return;
     }
 
-    if (t === 'signin_sheet') {
-      const atts = Array.isArray(d.attendees) ? d.attendees : [];
-      box.innerHTML = `
-        <div class="ext-form-grid" style="margin-bottom:8px;">
-          <label>日期<input id="ef-si-date" value="${esc(d.date || '')}" /></label>
-          <label>時段<select id="ef-si-slot"><option value="0900-1200" ${d.slot !== '1330-1630' ? 'selected' : ''}>0900-1200</option><option value="1330-1630" ${d.slot === '1330-1630' ? 'selected' : ''}>1330-1630</option></select></label>
-          <label>類型<select id="ef-si-track"><option value="innovative" ${d.track !== 'care_support' ? 'selected' : ''}>附件7 創新復能</option><option value="care_support" ${d.track === 'care_support' ? 'selected' : ''}>附件8 照顧支持</option></select></label>
-          <label>課程主題<input id="ef-si-topic" value="${esc(d.topic || '')}" /></label>
-        </div>
-        <div style="display:flex;gap:14px;margin-bottom:8px;flex-wrap:wrap;">
-          <label class="chk-inline"><input type="checkbox" id="ef-si-sync-att" checked /> 同步寫入「出席統計系統」（自動防同日重複）</label>
-          <label class="chk-inline"><input type="checkbox" id="ef-si-sync-rehab" checked /> 同步更新「社區復健計畫」該場簽到名單</label>
-        </div>
-        <table class="ext-edit-tbl">
-          <thead><tr><th>已簽名（出席）</th><th>姓名</th><th>個案編號</th><th>備註</th></tr></thead>
-          <tbody>${atts.map((a, i) => `
-            <tr>
-              <td class="center"><input type="checkbox" class="si-chk" data-i="${i}" ${a.signed ? 'checked' : ''} /></td>
-              <td><input class="si-f" data-i="${i}" data-k="name" value="${esc(a.name || '')}" /></td>
-              <td><input class="si-f" data-i="${i}" data-k="rehabCode" value="${esc(a.rehabCode || '')}" /></td>
-              <td><input class="si-f" data-i="${i}" data-k="note" value="${esc(a.note || '')}" /></td>
-            </tr>`).join('')}
-          </tbody>
-        </table>`;
-      return;
-    }
-
-    if (t === 'hydration_dispatch') {
-      if (d.subType === 'dispatch') {
-        box.innerHTML = `
-          <div class="badge badge-ext" style="margin-bottom:8px;">📋 偵測為：照管中心派案單（寫入後自動建立／更新個案）</div>
-          <div class="ext-form-grid">
-            <label>個案姓名<input id="ef-dp-name" value="${esc(d.name || '')}" /></label>
-            <label>性別<input id="ef-dp-sex" value="${esc(d.sex || '')}" /></label>
-            <label>生日<input id="ef-dp-birth" value="${esc(d.birth || '')}" /></label>
-            <label>身分證<input id="ef-dp-idno" value="${esc(d.idNo || '')}" /></label>
-            <label>CMS<input id="ef-dp-cms" value="${esc(d.cms || '')}" /></label>
-            <label>聯絡電話<input id="ef-dp-mob" value="${esc(d.mobile || d.tel || '')}" /></label>
-            <label>主要照顧者<input id="ef-dp-cg" value="${esc(d.caregiverName || '')}" /></label>
-            <label>照顧者電話<input id="ef-dp-cgp" value="${esc(d.caregiverPhone || '')}" /></label>
-            <label style="grid-column:1/-1;">地址<input id="ef-dp-addr" value="${esc(d.addr || '')}" /></label>
-            <label style="grid-column:1/-1;">派案服務項目與備註<textarea id="ef-dp-note" rows="2">${esc([d.serviceItems, d.note].filter(Boolean).join('；'))}</textarea></label>
-          </div>`;
-      } else {
-        const rows = Array.isArray(d.rows) ? d.rows : [];
-        box.innerHTML = `
-          <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
-            <span class="badge badge-ext">💧 偵測為：當日水分攝取／量測紀錄表</span>
-            <label style="font-size:12.5px;">日期：<input id="ef-hy-date" value="${esc(d.date || '')}" style="width:120px;padding:3px 6px;" /></label>
-          </div>
-          <table class="ext-edit-tbl">
-            <thead><tr><th>姓名</th><th>總飲水(ml)</th><th>血壓</th><th>脈搏</th><th>體溫</th><th>備註</th></tr></thead>
-            <tbody>${rows.map((r, i) => `
-              <tr>
-                <td><input class="hy-f" data-i="${i}" data-k="name" value="${esc(r.name || '')}" /></td>
-                <td><input class="hy-f" data-i="${i}" data-k="totalWaterMl" type="number" value="${esc(r.totalWaterMl || '')}" style="width:72px;" /></td>
-                <td><input class="hy-f" data-i="${i}" data-k="bp" value="${esc(r.bp || '')}" style="width:76px;" /></td>
-                <td><input class="hy-f" data-i="${i}" data-k="pulse" value="${esc(r.pulse || '')}" style="width:52px;" /></td>
-                <td><input class="hy-f" data-i="${i}" data-k="temp" value="${esc(r.temp || '')}" style="width:52px;" /></td>
-                <td><input class="hy-f" data-i="${i}" data-k="note" value="${esc(r.note || '')}" /></td>
-              </tr>`).join('')}
-            </tbody>
-          </table>`;
-      }
-      return;
-    }
-
-    // Multi-row tabular editors for Modules 5-8
+    // Multi-row tabular editors for Modules 2-5
     const items = Array.isArray(d.items) ? d.items : [];
     const schemas = {
       invoice_voucher: [
@@ -316,49 +239,7 @@
         },
       };
     }
-    if (t === 'signin_sheet') {
-      const atts = (d.attendees || []).map((x) => ({ ...x }));
-      $$('#ext-editor-box .si-f').forEach((inp) => { atts[Number(inp.dataset.i)][inp.dataset.k] = inp.value.trim(); });
-      $$('#ext-editor-box .si-chk').forEach((chk) => { atts[Number(chk.dataset.i)].signed = chk.checked; });
-      return {
-        syncToAttendance: $('#ef-si-sync-att')?.checked !== false,
-        syncToRehab: $('#ef-si-sync-rehab')?.checked !== false,
-        data: {
-          date: $('#ef-si-date').value.trim(),
-          slot: $('#ef-si-slot').value,
-          track: $('#ef-si-track').value,
-          topic: $('#ef-si-topic').value.trim(),
-          therapist: d.therapist || '',
-          attendees: atts,
-        },
-      };
-    }
-    if (t === 'hydration_dispatch') {
-      if (d.subType === 'dispatch') {
-        return {
-          data: {
-            subType: 'dispatch',
-            name: $('#ef-dp-name').value.trim(),
-            sex: $('#ef-dp-sex').value.trim(),
-            birth: $('#ef-dp-birth').value.trim(),
-            idNo: $('#ef-dp-idno').value.trim(),
-            cms: $('#ef-dp-cms').value.trim(),
-            mobile: $('#ef-dp-mob').value.trim(),
-            addr: $('#ef-dp-addr').value.trim(),
-            caregiverName: $('#ef-dp-cg').value.trim(),
-            caregiverPhone: $('#ef-dp-cgp').value.trim(),
-            caregiverRel: d.caregiverRel || '',
-            serviceItems: '',
-            note: $('#ef-dp-note').value.trim(),
-          },
-        };
-      }
-      const rows = (d.rows || []).map((x) => ({ ...x }));
-      $$('#ext-editor-box .hy-f').forEach((inp) => { rows[Number(inp.dataset.i)][inp.dataset.k] = inp.value.trim(); });
-      return { data: { subType: 'hydration', date: $('#ef-hy-date').value.trim(), rows } };
-    }
-
-    // Modules 5-8
+    // Modules 2-5
     const items = (d.items || []).map((x) => ({ ...x }));
     $$('#ext-editor-box .adm-f').forEach((inp) => {
       const val = inp.type === 'number' ? Number(inp.value || 0) : inp.value.trim();
