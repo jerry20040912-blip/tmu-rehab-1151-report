@@ -181,12 +181,12 @@
         {
           id: 'clinical',
           icon: '📋',
-          title: '現場個案與照護表單掃描（4 種）',
-          desc: '基本資料＋BI(ADL)/IADL＋特殊事件、服務契約／初篩表 PDF、紙本簽到表反推點名、水分攝取／照管派案單。',
+          title: '現場個案與照護表單掃描（3 種）',
+          desc: '基本資料＋BI(ADL)/IADL＋特殊事件、紙本簽到表反推點名、水分攝取／照管派案單。',
           show: (sec) => {
             hideAllContent(sec);
             $('#ocr-hub-extended', sec)?.classList.remove('subhub-hidden', 'hidden');
-            const clinicalTypes = ['intake_adl', 'contract_screen', 'signin_sheet', 'hydration_dispatch'];
+            const clinicalTypes = ['intake_adl', 'signin_sheet', 'hydration_dispatch'];
             $$('#ext-mod-grid .ext-mod-card', sec).forEach((c) => {
               c.classList.toggle('subhub-hidden', !clinicalTypes.includes(c.dataset.stype));
             });

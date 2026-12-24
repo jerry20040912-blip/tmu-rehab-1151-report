@@ -11,44 +11,39 @@
       desc: '上傳手寫初評表、巴氏量表、IADL 或特殊事件紀錄照片／PDF，自動建立或更新個案系統 JSON。',
       ledger: null,
     },
-    contract_screen: {
-      title: '📑 2. 服務契約／使用同意書 ＆ 社區復健計畫初篩表（支援多頁 PDF）',
-      desc: '一次辨識所有個案基本資料、契約起訖與簽名狀態，同步寫入個案系統與 8766 社區復健計畫名冊。',
-      ledger: null,
-    },
     signin_sheet: {
-      title: '✍️ 3. 紙本簽到表（附件 7／附件 8）掃描反推點名',
+      title: '✍️ 2. 紙本簽到表（附件 7／附件 8）掃描反推點名',
       desc: 'AI 自動檢查每個簽名格是否真的有手寫簽名，核對後一鍵寫入出席統計系統與復健計畫場次。',
       ledger: null,
     },
     hydration_dispatch: {
-      title: '💧 4. 當日水分攝取表 ／ 照管中心派案單',
+      title: '💧 3. 當日水分攝取表 ／ 照管中心派案單',
       desc: '自動判斷為飲水血壓表（拆分寫入各個案當日事件）或照管派案單（一鍵建立新案）。',
       ledger: null,
     },
     invoice_voucher: {
-      title: '🧾 5. 紙本發票／收據掃描 → 自動填「北醫大零用金應付憑單」',
+      title: '🧾 4. 紙本發票／收據掃描 → 自動填「北醫大零用金應付憑單」',
       desc: '一次可拍多張發票或上傳電子發票 PDF，自動拆算未稅額／稅額，並直接套版匯出官方應付憑單 Excel！',
       ledger: 'vouchers',
       ledgerTitle: '🧾 已掃描發票與零用金憑證帳冊',
       ledgerSub: '按右側「📥 匯出官方 Excel」將直接套入《北醫大健康股份有限公司應付憑單》正式格式（超過 9 筆自動分頁）',
     },
     ltc_credit: {
-      title: '🎓 6. 長照繼續教育認證時數證書 → 自動累計 120 積分',
+      title: '🎓 5. 長照繼續教育認證時數證書 → 自動累計 120 積分',
       desc: '上傳 PDF 證書或學習歷程截圖，自動辨識積分分類（專業／品質／倫理／法規／消防／感控／原民／多元）並計算 120 積分差額。',
       ledger: 'credits',
       ledgerTitle: '🎓 工作人員長照繼續教育 120 積分總覽與證書明細',
       ledgerSub: '自動統計每位同仁距離 120 積分換照還差幾點，支援一鍵匯出雙分頁統計 Excel',
     },
     asset_quote: {
-      title: '📦 7. 廠商報價單／出貨單／財產標籤 → 場館財產清冊',
+      title: '📦 6. 廠商報價單／出貨單／財產標籤 → 場館財產清冊',
       desc: '上傳報價單 PDF 或器材照片，自動解析品名、型號、數量、單價、總金額並匯出場館財產清冊 Excel。',
       ledger: 'assets',
       ledgerTitle: '📦 自立賦能健康館財產與採購物品清冊',
       ledgerSub: '自動合計總採購金額，支援一鍵匯出財產清冊 Excel',
     },
     hr_slip: {
-      title: '🕒 8. 員工加班單／請假單／出勤簽到表掃描統計',
+      title: '🕒 7. 員工加班單／請假單／出勤簽到表掃描統計',
       desc: '拍照或上傳員工加班單／請假單／出勤表，自動累計每月加班與各假別時數並匯出 Excel。',
       ledger: 'hrLogs',
       ledgerTitle: '🕒 員工出勤／加班／請假單統計明細',
@@ -180,33 +175,6 @@
           <label>評估者<input id="ef-adlby" value="${esc(d.adlBy || '')}" /></label>
         </div>
         ${evs.length ? `<div style="margin-top:8px;font-size:12.5px;"><strong>📌 辨識到 ${evs.length} 筆特殊事件紀錄：</strong>${evs.map((e) => `<div style="padding:4px 8px;background:#fffbeb;border-radius:6px;margin-top:4px;">${esc(e.date || '')} ${esc(e.what || '')}${e.follow ? ' → ' + esc(e.follow) : ''}</div>`).join('')}</div>` : ''}`;
-      return;
-    }
-
-    if (t === 'contract_screen') {
-      const items = Array.isArray(d.items) ? d.items : [];
-      box.innerHTML = `
-        <div style="margin-bottom:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-          <label class="chk-inline"><input type="checkbox" id="ef-sync-rehab" checked /> 同步寫入「8766 社區復健計畫」名冊（初篩填寫中）</label>
-          <span class="badge badge-ext">共辨識 ${items.length} 位個案</span>
-        </div>
-        <table class="ext-edit-tbl">
-          <thead><tr><th>選</th><th>姓名</th><th>組別</th><th>性別</th><th>生日</th><th>身分證</th><th>電話</th><th>CMS</th><th>已簽名</th><th>備註／契約期</th></tr></thead>
-          <tbody>${items.map((it, i) => `
-            <tr>
-              <td class="center"><input type="checkbox" class="ec-chk" data-i="${i}" checked /></td>
-              <td><input class="ec-f" data-i="${i}" data-k="name" value="${esc(it.name || '')}" /></td>
-              <td><input class="ec-f" data-i="${i}" data-k="group" value="${esc(it.group || '外部')}" style="width:52px;" /></td>
-              <td><input class="ec-f" data-i="${i}" data-k="sex" value="${esc(it.sex || '')}" style="width:36px;" /></td>
-              <td><input class="ec-f" data-i="${i}" data-k="birth" value="${esc(it.birth || '')}" style="width:94px;" /></td>
-              <td><input class="ec-f" data-i="${i}" data-k="idNo" value="${esc(it.idNo || '')}" style="width:96px;" /></td>
-              <td><input class="ec-f" data-i="${i}" data-k="mobile" value="${esc(it.mobile || it.tel || '')}" style="width:94px;" /></td>
-              <td><input class="ec-f" data-i="${i}" data-k="cms" value="${esc(it.cms || '')}" style="width:36px;" /></td>
-              <td class="center"><input type="checkbox" class="ec-sig" data-i="${i}" ${it.signedOk ? 'checked' : ''} /></td>
-              <td><input class="ec-f" data-i="${i}" data-k="note" value="${esc([it.contractStart ? `${it.contractStart}~${it.contractEnd || ''}` : '', it.note || ''].filter(Boolean).join(' '))}" /></td>
-            </tr>`).join('')}
-          </tbody>
-        </table>`;
       return;
     }
 
@@ -347,13 +315,6 @@
           specialEvents: d.specialEvents || [],
         },
       };
-    }
-    if (t === 'contract_screen') {
-      const items = (d.items || []).map((x) => ({ ...x }));
-      $$('#ext-editor-box .ec-f').forEach((inp) => { items[Number(inp.dataset.i)][inp.dataset.k] = inp.value.trim(); });
-      $$('#ext-editor-box .ec-sig').forEach((chk) => { items[Number(chk.dataset.i)].signedOk = chk.checked; });
-      const chosen = items.filter((_, i) => $(`#ext-editor-box .ec-chk[data-i="${i}"]`)?.checked);
-      return { syncToRehab: $('#ef-sync-rehab')?.checked !== false, data: { items: chosen } };
     }
     if (t === 'signin_sheet') {
       const atts = (d.attendees || []).map((x) => ({ ...x }));

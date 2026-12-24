@@ -1222,8 +1222,8 @@
         <div class="card ocr-top-card">
           <div class="card-header wrap" style="margin-bottom:10px;">
             <div>
-              <h2>📷 全方位 AI 紙本掃描辨識入檔中心（共 11 種表單・支援照片與多頁 PDF）</h2>
-              <p class="muted">包含原有 3 大資料夾自動監看，以及全新 8 大現場照護與部門行政紙本掃描 Key-in，核對無誤後一鍵寫入個案／出席／復健系統或匯出官方 Excel。</p>
+              <h2>📷 全方位 AI 紙本掃描辨識入檔中心（共 10 種表單・支援照片與多頁 PDF）</h2>
+              <p class="muted">包含原有 3 大資料夾自動監看，以及 7 大現場照護與部門行政紙本掃描 Key-in，核對無誤後一鍵寫入個案／出席／復健系統或匯出官方 Excel。</p>
             </div>
             <span id="ocr-key-status" class="badge badge-warn">尚未設定 Gemini API Key</span>
           </div>
@@ -1242,47 +1242,43 @@
         <!-- OCR Sub-mode Switcher -->
         <div class="xmas-mode-bar" style="margin-bottom:12px;">
           <div class="pill-group" id="ocr-hub-pills">
-            <button type="button" class="pill active" data-ohub="extended">✨ 全方位掃描中心（8 大新表單・圖片／PDF 直接掃）</button>
+            <button type="button" class="pill active" data-ohub="extended">✨ 全方位掃描中心（7 大新表單・圖片／PDF 直接掃）</button>
             <button type="button" class="pill" data-ohub="folders">📁 既有三資料夾自動監看（器材／體能／實施紀錄）</button>
           </div>
           <span class="muted" style="font-size:12.5px;">💡 提示：支援直接拖曳照片或 PDF、點選上傳，或在畫面上按 Ctrl+V 貼上截圖！</span>
         </div>
 
-        <!-- NEW: 8-Module Extended Universal Paper Scan Center -->
+        <!-- NEW: 7-Module Extended Universal Paper Scan Center -->
         <div id="ocr-hub-extended">
-          <!-- 8 Module Selector Grid -->
+          <!-- 7 Module Selector Grid -->
           <div class="ext-mod-grid" id="ext-mod-grid">
             <button type="button" class="ext-mod-card active" data-stype="intake_adl">
               <div class="ext-mod-ico">📋</div>
               <div><strong>1. 基本資料＋ADL/IADL＋事件</strong><small>寫入個案系統（含巴氏量表分數）</small></div>
             </button>
-            <button type="button" class="ext-mod-card" data-stype="contract_screen">
-              <div class="ext-mod-ico">📑</div>
-              <div><strong>2. 服務契約／初篩表 PDF</strong><small>一次同步個案系統＋復健計畫名冊</small></div>
-            </button>
             <button type="button" class="ext-mod-card" data-stype="signin_sheet">
               <div class="ext-mod-ico">✍️</div>
-              <div><strong>3. 紙本簽到表反推點名</strong><small>辨識簽名格 → 出席＆復健場次</small></div>
+              <div><strong>2. 紙本簽到表反推點名</strong><small>辨識簽名格 → 出席＆復健場次</small></div>
             </button>
             <button type="button" class="ext-mod-card" data-stype="hydration_dispatch">
               <div class="ext-mod-ico">💧</div>
-              <div><strong>4. 水分攝取／照管派案單</strong><small>自動拆入個案紀錄或一鍵建新案</small></div>
+              <div><strong>3. 水分攝取／照管派案單</strong><small>自動拆入個案紀錄或一鍵建新案</small></div>
             </button>
             <button type="button" class="ext-mod-card" data-stype="invoice_voucher">
               <div class="ext-mod-ico">🧾</div>
-              <div><strong>5. 發票收據 → 應付憑單</strong><small>套版匯出北醫大零用金應付憑單</small></div>
+              <div><strong>4. 發票收據 → 應付憑單</strong><small>套版匯出北醫大零用金應付憑單</small></div>
             </button>
             <button type="button" class="ext-mod-card" data-stype="ltc_credit">
               <div class="ext-mod-ico">🎓</div>
-              <div><strong>6. 長照證書 → 120 積分</strong><small>自動分類累計與換照差額提醒</small></div>
+              <div><strong>5. 長照證書 → 120 積分</strong><small>自動分類累計與換照差額提醒</small></div>
             </button>
             <button type="button" class="ext-mod-card" data-stype="asset_quote">
               <div class="ext-mod-ico">📦</div>
-              <div><strong>7. 報價單／標籤 → 財產清冊</strong><small>品項規格金額入帳並匯出清冊</small></div>
+              <div><strong>6. 報價單／標籤 → 財產清冊</strong><small>品項規格金額入帳並匯出清冊</small></div>
             </button>
             <button type="button" class="ext-mod-card" data-stype="hr_slip">
               <div class="ext-mod-ico">🕒</div>
-              <div><strong>8. 員工加班／請假／出勤單</strong><small>月度加班補休與假別時數統計</small></div>
+              <div><strong>7. 員工加班／請假／出勤單</strong><small>月度加班補休與假別時數統計</small></div>
             </button>
           </div>
 
