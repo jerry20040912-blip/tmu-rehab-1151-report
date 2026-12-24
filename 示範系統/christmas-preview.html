@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>🎄 自立賦能健康館・聖誕祝福與年度成長回顧</title>
+  <style>
+    :root {
+      --pine-dark: #0a2e28;
+      --pine: #114b3f;
+      --pine-light: #1a6b5a;
+      --crimson: #b91c1c;
+      --crimson-bright: #dc2626;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --cream: #fffdf7;
+      --ink: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif; background: var(--pine-dark); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(220, 38, 38, 0.2), transparent 45%),
+        linear-gradient(180deg, #0b332c 0%, #12483d 48%, #0f2c26 100%);
+      padding: 16px 14px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Gentle snowfall */
+    .snow-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+    }
+    .flake {
+      position: absolute; top: -16px; color: rgba(255, 255, 255, 0.72);
+      font-size: 14px; animation: snowfall linear infinite; user-select: none;
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.75; }
+      100% { transform: translateY(105vh) translateX(28px) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .preview-banner {
+      background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b;
+      border-radius: 12px; padding: 10px 14px; font-size: 13.5px; font-weight: 700;
+      text-align: center;
+    }
+    .card {
+      background: var(--cream);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* Hero Greeting Card */
+    .hero-card {
+      background: linear-gradient(145deg, #991b1b 0%, #b91c1c 45%, #7f1d1d 100%);
+      color: #fff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(253, 224, 71, 0.55);
+    }
+    .hero-card::after {
+      content: "❄️ ✨ 🎄 ✨ ❄️";
+      display: block;
+      font-size: 18px;
+      letter-spacing: 6px;
+      opacity: 0.85;
+      margin-top: 10px;
+    }
+    .hero-brand {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: 27px;
+      font-weight: 900;
+      margin: 4px 0 8px;
+      line-height: 1.3;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .hero-name {
+      color: #fde047;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      color: #451a03;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin: 8px 0 10px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+    }
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.94);
+      margin: 6px 0 0;
+    }
+
+    /* Recap Section */
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--pine);
+      margin: 0 0 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-box {
+      background: linear-gradient(180deg, #f0fdfa 0%, #e6f4f1 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--pine);
+      line-height: 1.15;
+    }
+    .kpi-lbl {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+    .story-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: #451a03;
+      margin-bottom: 14px;
+    }
+    .hl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hl-item {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hl-item.improved {
+      border-color: #34d399;
+      background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+    }
+    .hl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hl-label { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+    .hl-delta {
+      font-size: 13.5px; font-weight: 900;
+      padding: 3px 10px; border-radius: 999px;
+      background: #dcfce7; color: #166534;
+    }
+    .hl-vals {
+      font-size: 15px; color: #475569; font-weight: 600;
+    }
+    .hl-vals strong { color: var(--pine); font-size: 17px; }
+
+    /* Blessing & Video Upload Card */
+    .privacy-pill {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      color: #1e40af;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .field-lbl {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 12px 0 6px;
+    }
+    .txt-input, .txt-area {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      color: #0f172a;
+      background: #fff;
+    }
+    .txt-input:focus, .txt-area:focus {
+      outline: none;
+      border-color: var(--pine-light);
+      box-shadow: 0 0 0 3px rgba(26, 107, 90, 0.16);
+    }
+    .role-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .role-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+    .role-btn.active {
+      border-color: var(--pine);
+      background: #e6f4f1;
+      color: var(--pine);
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .q-chip {
+      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      color: #92400e;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .video-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .v-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 10px;
+      border-radius: 14px;
+      border: 2px dashed #1a6b5a;
+      background: #f0fdfa;
+      color: var(--pine);
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .v-btn.cam {
+      border-color: var(--crimson);
+      background: #fef2f2;
+      color: var(--crimson);
+    }
+    .v-btn small { font-size: 12px; font-weight: 600; opacity: 0.85; }
+    .video-preview-wrap {
+      margin-top: 12px;
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 10px;
+      color: #fff;
+    }
+    .video-preview-wrap video {
+      width: 100%;
+      max-height: 280px;
+      border-radius: 10px;
+      background: #000;
+    }
+    .v-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .btn-clear-v {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #fff;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(185, 28, 28, 0.35);
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .progress-wrap {
+      margin-top: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #10b981);
+      transition: width 0.25s;
+    }
+    .status-msg {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--pine);
+    }
+    .status-msg.err { color: var(--crimson); }
+
+    .done-card {
+      text-align: center;
+      padding: 32px 20px;
+    }
+    .done-icon { font-size: 56px; margin-bottom: 8px; }
+    .done-title { font-size: 24px; font-weight: 900; color: var(--pine); margin: 6px 0; }
+    .done-desc { font-size: 16px; color: #475569; line-height: 1.7; }
+    .btn-again {
+      margin-top: 16px;
+      border: 1.5px solid var(--pine);
+      background: #fff;
+      color: var(--pine);
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hidden { display: none !important; }
+    .foot-note {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12.5px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer"></div>
+
+  <div class="container">
+    <div class="preview-banner hidden" id="previewBanner">
+      👁️ 目前為本機預覽模式（長輩在手機點開 Google 雲端網址後，就會看到一模一樣的畫面並將資料存入您的私密 Google 雲端硬碟！）
+    </div>
+
+    <!-- 1. Hero Christmas Greeting -->
+    <section class="card hero-card">
+      <div class="hero-brand" id="brandTag">自立賦能健康館・2026 聖誕限定</div>
+      <h1 class="hero-title">
+        親愛的 <span class="hero-name" id="heroName">貴賓</span> 您好<br />聖誕快樂！🎅
+      </h1>
+      <div class="hero-badge" id="heroBadge">🎄 暖心賦能之星</div>
+      <p class="hero-sub" id="heroSub">謝謝您這一年在自立賦能健康館與我們一同運動、累積健康，這張專屬聖誕回顧卡送給最棒的您！</p>
+    </section>
+
+    <!-- 2. Interactive Growth Recap -->
+    <section class="card" id="recapSection">
+      <h2 class="sec-title">✨ 您的年度賦能成長 Recap</h2>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiVisits">0</div>
+          <div class="kpi-lbl">累計來館練習(次)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiMonths">0</div>
+          <div class="kpi-lbl">健康同行(個月)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" id="kpiFits">0</div>
+          <div class="kpi-lbl">體能評估(次)</div>
+        </div>
+      </div>
+      <div class="story-box" id="recapStory"></div>
+      <div class="hl-list" id="hlList"></div>
+    </section>
+
+    <!-- 3. Blessing Message & Video Upload -->
+    <section class="card" id="formSection">
+      <h2 class="sec-title">💌 留下您的聖誕祝福或影片</h2>
+      <div class="privacy-pill">
+        🔒 <strong>安心提醒</strong>：您留下的祝福與影片僅供自立賦能健康館團隊收藏，不會公開給其他人看，請放心分享！
+      </div>
+
+      <label class="field-lbl" for="inpName">您的姓名</label>
+      <input type="text" id="inpName" class="txt-input" placeholder="請輸入學員姓名" />
+
+      <label class="field-lbl">填寫身分</label>
+      <div class="role-row" id="roleRow">
+        <button type="button" class="role-btn active" data-role="學員本人">😊 學員本人</button>
+        <button type="button" class="role-btn" data-role="家屬／親友">👨‍👩‍👧 家屬／親友</button>
+      </div>
+
+      <label class="field-lbl" for="inpMsg">✍️ 寫下聖誕祝福的話（或新年期許）</label>
+      <textarea id="inpMsg" class="txt-area" rows="4" placeholder="例如：祝老師與大家聖誕快樂！謝謝這一年來細心的照顧，明年還要繼續來運動！"></textarea>
+      <div class="quick-chips" id="quickChips">
+        <button type="button" class="q-chip">🎄 祝大家聖誕快樂、平安健康！</button>
+        <button type="button" class="q-chip">💖 謝謝老師這一年耐心的陪伴與指導！</button>
+        <button type="button" class="q-chip">💪 明年也要繼續一起健康運動！</button>
+      </div>
+
+      <label class="field-lbl">🎥 錄製或上傳一段聖誕祝福影片（選填，建議 10～60 秒）</label>
+      <div class="video-btns">
+        <label class="v-btn cam">
+          <span>🎥 立即開相機錄影</span>
+          <small>直接用手機鏡頭錄製</small>
+          <input type="file" id="fileCam" accept="video/*" capture="user" hidden />
+        </label>
+        <label class="v-btn">
+          <span>📁 從相簿選擇影片</span>
+          <small>挑選已錄好的影片</small>
+          <input type="file" id="filePick" accept="video/*" hidden />
+        </label>
+      </div>
+
+      <div class="video-preview-wrap hidden" id="videoPreviewWrap">
+        <video id="videoPreview" controls playsinline></video>
+        <div class="v-meta">
+          <span id="videoInfo">已選擇影片</span>
+          <button type="button" class="btn-clear-v" id="btnClearVideo">✕ 移除重選</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap hidden" id="progressWrap">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="status-msg hidden" id="statusMsg"></div>
+
+      <button type="button" class="submit-btn" id="btnSubmit">🎅 送出我的聖誕祝福</button>
+    </section>
+
+    <!-- 4. Done Confirmation -->
+    <section class="card done-card hidden" id="doneSection">
+      <div class="done-icon">🎄🎁✨</div>
+      <div class="done-title">老師已經收到您的聖誕祝福囉！</div>
+      <p class="done-desc" id="doneDesc">非常謝謝您溫暖的心意！您的祝福我們都好好收下囉。<br />祝福您與家人 聖誕快樂、身體健康、天天開心！</p>
+      <button type="button" class="btn-again" id="btnAgain">✍️ 再補寫一則祝福或補傳影片</button>
+    </section>
+
+    <div class="foot-note" id="footNote">自立賦能健康館 敬祝｜願健康與平安常伴您左右 🎄</div>
+  </div>
+
+  <script>
+    // Injected by Google Apps Script template (falls back cleanly to URL query params in local preview!)
+    var SERVER_INIT_DATA = (function () {
+      var v = '<?= typeof INITIAL_DATA !== "undefined" ? INITIAL_DATA : "" ?>';
+      return v.indexOf('<?=') === 0 ? '' : v;
+    })();
+    var SERVER_INIT_NAME = (function () {
+      var v = '<?= typeof INITIAL_NAME !== "undefined" ? INITIAL_NAME : "" ?>';
+      return v.indexOf('<?=') === 0 ? '' : v;
+    })();
+
+    var IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
+    var selectedRole = '學員本人';
+    var selectedFile = null;
+    var previewObjUrl = null;
+
+    function decodeBase64Utf8(b64url) {
+      var b64 = String(b64url).replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function loadRecapData() {
+      var qs = new URLSearchParams(window.location.search);
+      var dParam = SERVER_INIT_DATA || qs.get('d') || '';
+      var nParam = SERVER_INIT_NAME || qs.get('name') || '';
+      var data = null;
+      if (dParam) {
+        try { data = JSON.parse(decodeBase64Utf8(dParam)); } catch (e) {}
+      }
+      if (!data) {
+        data = {
+          n: nParam || '親愛的夥伴',
+          y: String(new Date().getFullYear()),
+          s: '自立賦能健康館全體團隊',
+          b: '🎄 暖心賦能之星',
+          v: 0, m: 0, f: 0,
+          st: '感謝您這一年與自立賦能健康館同行！願溫暖的聖誕鐘聲帶給您與家人滿滿的健康、平安與笑容。',
+          h: []
+        };
+      }
+      return data;
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderSnow() {
+      var layer = document.getElementById('snowLayer');
+      var glyphs = ['❄', '❅', '✦', '•'];
+      var html = '';
+      for (var i = 0; i < 22; i++) {
+        var left = Math.round((i * 4.7 + (i % 3) * 3) % 100);
+        var dur = (7 + (i % 6) * 2).toFixed(1);
+        var delay = ((i * 0.7) % 8).toFixed(1);
+        var size = 10 + (i % 4) * 4;
+        html += '<span class="flake" style="left:' + left + '%;font-size:' + size + 'px;animation-duration:' + dur + 's;animation-delay:-' + delay + 's;">' + glyphs[i % glyphs.length] + '</span>';
+      }
+      layer.innerHTML = html;
+    }
+
+    function initPage() {
+      renderSnow();
+      if (!IS_GAS) {
+        document.getElementById('previewBanner').classList.remove('hidden');
+      }
+      var d = loadRecapData();
+      var yearLbl = d.y || String(new Date().getFullYear());
+      var sender = d.s || '自立賦能健康館全體團隊';
+      document.getElementById('brandTag').textContent = '自立賦能健康館・' + yearLbl + ' 聖誕限定';
+      document.getElementById('heroName').textContent = d.n || '貴賓';
+      document.getElementById('heroBadge').textContent = d.b || '🎄 暖心賦能之星';
+      document.getElementById('footNote').textContent = sender + ' 敬祝｜願健康與平安常伴您左右 🎄';
+      if (d.n && d.n !== '親愛的夥伴') {
+        document.getElementById('inpName').value = d.n;
+      }
+
+      var hasRecapStats = (Number(d.v || 0) > 0 || Number(d.f || 0) > 0 || (d.h && d.h.length > 0));
+      document.getElementById('kpiVisits').textContent = Number(d.v || 0);
+      document.getElementById('kpiMonths').textContent = Number(d.m || 0);
+      document.getElementById('kpiFits').textContent = Number(d.f || 0);
+      document.getElementById('recapStory').textContent = d.st || '';
+
+      if (!hasRecapStats) {
+        document.querySelector('.kpi-grid').classList.add('hidden');
+      }
+
+      var hlEl = document.getElementById('hlList');
+      if (d.h && d.h.length) {
+        hlEl.innerHTML = d.h.map(function (it) {
+          var lbl = it[0] || '', bef = it[1] || '', aft = it[2] || '', del = it[3] || '', imp = !!it[4];
+          return '<div class="hl-item' + (imp ? ' improved' : '') + '">' +
+            '<div class="hl-top"><span class="hl-label">' + (imp ? '🌟 ' : '📌 ') + esc(lbl) + '</span>' +
+            '<span class="hl-delta">' + esc(del) + '</span></div>' +
+            '<div class="hl-vals">' + (bef ? ('初測 ' + esc(bef) + ' → 最新 <strong>' + esc(aft) + '</strong>') : ('最新成績：<strong>' + esc(aft) + '</strong>')) + '</div>' +
+            '</div>';
+        }).join('');
+      } else {
+        hlEl.innerHTML = '';
+      }
+
+      // Role selector
+      document.getElementById('roleRow').addEventListener('click', function (e) {
+        var btn = e.target.closest('.role-btn');
+        if (!btn) return;
+        selectedRole = btn.dataset.role;
+        Array.prototype.forEach.call(document.querySelectorAll('.role-btn'), function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+      });
+
+      // Quick blessing chips
+      document.getElementById('quickChips').addEventListener('click', function (e) {
+        var c = e.target.closest('.q-chip');
+        if (!c) return;
+        var ta = document.getElementById('inpMsg');
+        ta.value = ta.value.trim() ? (ta.value.trim() + '\n' + c.textContent.trim()) : c.textContent.trim();
+      });
+
+      // Video pickers
+      function onPickFile(e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (f.size > 120 * 1024 * 1024) {
+          alert('影片檔案超過 120 MB，建議錄製 1 分鐘以內的短片會上傳更快喔！');
+          return;
+        }
+        selectedFile = f;
+        if (previewObjUrl) URL.revokeObjectURL(previewObjUrl);
+        previewObjUrl = URL.createObjectURL(f);
+        var vid = document.getElementById('videoPreview');
+        vid.src = previewObjUrl;
+        var mb = (f.size / (1024 * 1024)).toFixed(1);
+        document.getElementById('videoInfo').textContent = '🎬 ' + (f.name || '祝福影片') + '（' + mb + ' MB）';
+        document.getElementById('videoPreviewWrap').classList.remove('hidden');
+      }
+      document.getElementById('fileCam').addEventListener('change', onPickFile);
+      document.getElementById('filePick').addEventListener('change', onPickFile);
+      document.getElementById('btnClearVideo').addEventListener('click', function () {
+        selectedFile = null;
+        document.getElementById('fileCam').value = '';
+        document.getElementById('filePick').value = '';
+        document.getElementById('videoPreview').src = '';
+        document.getElementById('videoPreviewWrap').classList.add('hidden');
+      });
+
+      document.getElementById('btnSubmit').addEventListener('click', handleSubmit);
+      document.getElementById('btnAgain').addEventListener('click', function () {
+        document.getElementById('doneSection').classList.add('hidden');
+        document.getElementById('formSection').classList.remove('hidden');
+        document.getElementById('inpMsg').value = '';
+        document.getElementById('btnClearVideo').click();
+        setStatus('', false);
+        setProgress(0, false);
+      });
+    }
+
+    function setProgress(pct, show) {
+      var wrap = document.getElementById('progressWrap');
+      wrap.classList.toggle('hidden', !show);
+      document.getElementById('progressFill').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }
+    function setStatus(txt, isErr) {
+      var el = document.getElementById('statusMsg');
+      el.textContent = txt || '';
+      el.classList.toggle('hidden', !txt);
+      el.classList.toggle('err', !!isErr);
+    }
+
+    function callGas(fnName, args) {
+      return new Promise(function (resolve, reject) {
+        var runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+        runner[fnName].apply(runner, args);
+      });
+    }
+
+    function blobToBase64(blob) {
+      return new Promise(function (resolve, reject) {
+        var fr = new FileReader();
+        fr.onload = function () {
+          var s = String(fr.result || '');
+          var idx = s.indexOf(',');
+          resolve(idx >= 0 ? s.slice(idx + 1) : s);
+        };
+        fr.onerror = reject;
+        fr.readAsDataURL(blob);
+      });
+    }
+
+    async function handleSubmit() {
+      var clientName = document.getElementById('inpName').value.trim();
+      var message = document.getElementById('inpMsg').value.trim();
+      if (!clientName) {
+        setStatus('請先填寫您的姓名喔！', true);
+        document.getElementById('inpName').focus();
+        return;
+      }
+      if (!message && !selectedFile) {
+        setStatus('請至少寫下一句祝福的話，或是錄製／選擇一段祝福影片喔！', true);
+        return;
+      }
+
+      var btn = document.getElementById('btnSubmit');
+      btn.disabled = true;
+      setStatus('🎄 正在為您安全傳送祝福...', false);
+      setProgress(12, true);
+
+      try {
+        if (!IS_GAS) {
+          // Local preview simulation
+          setProgress(65, true);
+          await new Promise(function (r) { setTimeout(r, 650); });
+          setProgress(100, true);
+          document.getElementById('doneDesc').innerHTML =
+            '【本機預覽模擬成功】<br />正式部署到您的 Google 雲端後，<strong>' + esc(clientName) + '</strong> 的' +
+            (message ? '祝福留言' : '') + (message && selectedFile ? '與' : '') + (selectedFile ? '祝福影片' : '') +
+            '將會直接存進僅限您本人可見的私密 Google 雲端硬碟與試算表！';
+          document.getElementById('formSection').classList.add('hidden');
+          document.getElementById('doneSection').classList.remove('hidden');
+          return;
+        }
+
+        if (!selectedFile) {
+          setProgress(55, true);
+          await callGas('submitTextOnly', [{ clientName: clientName, role: selectedRole, message: message }]);
+          setProgress(100, true);
+        } else if (selectedFile.size <= 3.5 * 1024 * 1024) {
+          setStatus('🎥 正在安全上傳祝福影片至老師私密雲端...', false);
+          setProgress(40, true);
+          var b64 = await blobToBase64(selectedFile);
+          setProgress(75, true);
+          await callGas('submitSmallWithVideo', [{
+            clientName: clientName,
+            role: selectedRole,
+            message: message,
+            origFileName: selectedFile.name || 'blessing.mp4',
+            mimeType: selectedFile.type || 'video/mp4',
+            base64Data: b64
+          }]);
+          setProgress(100, true);
+        } else {
+          // Chunked Resumable Upload (2 MB = 8 * 256 KB, exact Drive API multiple)
+          var CHUNK_SIZE = 2 * 1024 * 1024;
+          var total = selectedFile.size;
+          var mime = selectedFile.type || 'video/mp4';
+          setStatus('🔒 正在建立私密加密上傳通道...', false);
+          var initRes = await callGas('initResumableUpload', [{
+            clientName: clientName,
+            origFileName: selectedFile.name || 'blessing.mp4',
+            mimeType: mime,
+            totalBytes: total
+          }]);
+          var uploadUrl = initRes.uploadUrl;
+          var savedFileName = initRes.fileName;
+          var offset = 0;
+          var finalFileId = '';
+          while (offset < total) {
+            var end = Math.min(offset + CHUNK_SIZE, total);
+            var slice = selectedFile.slice(offset, end);
+            var chunkB64 = await blobToBase64(slice);
+            var pct = Math.round(15 + (end / total) * 80);
+            setProgress(pct, true);
+            setStatus('🎥 正在上傳祝福影片 ' + pct + '%（請稍候勿關閉頁面）...', false);
+            var res = await callGas('uploadVideoChunk', [uploadUrl, chunkB64, offset, end - 1, total, mime]);
+            if (res && res.done && res.fileId) finalFileId = res.fileId;
+            offset = end;
+          }
+          setStatus('✨ 正在鎖定私密權限並完成登錄...', false);
+          await callGas('finalizeResumableUpload', [{
+            clientName: clientName,
+            role: selectedRole,
+            message: message,
+            fileId: finalFileId,
+            fileName: savedFileName,
+            totalBytes: total
+          }]);
+          setProgress(100, true);
+        }
+
+        document.getElementById('formSection').classList.add('hidden');
+        document.getElementById('doneSection').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        setStatus('上傳發生錯誤：' + (err && err.message ? err.message : String(err)) + '（請再試一次或縮短影片長度）', true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
