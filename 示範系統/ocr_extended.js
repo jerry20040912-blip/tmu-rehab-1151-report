@@ -7,7 +7,7 @@
 
   const MODS = {
     intake_adl: {
-      title: '📋 1. 基本資料＆收案基準 ＋ BI(ADL)/IADL 評估表 ＋ 特殊事件紀錄',
+      title: '📋 基本資料＆收案基準 ＋ BI(ADL)/IADL 評估表 ＋ 特殊事件紀錄',
       desc: '上傳手寫初評表、巴氏量表、IADL 或特殊事件紀錄照片／PDF，自動建立或更新個案系統 JSON。',
       ledger: null,
     },
@@ -18,22 +18,15 @@
       ledgerTitle: '🧾 已掃描發票與零用金憑證帳冊',
       ledgerSub: '按右側「📥 匯出官方 Excel」將直接套入《北醫大健康股份有限公司應付憑單》正式格式（超過 9 筆自動分頁）',
     },
-    ltc_credit: {
-      title: '🎓 3. 長照繼續教育認證時數證書 → 自動累計 120 積分',
-      desc: '上傳 PDF 證書或學習歷程截圖，自動辨識積分分類（專業／品質／倫理／法規／消防／感控／原民／多元）並計算 120 積分差額。',
-      ledger: 'credits',
-      ledgerTitle: '🎓 工作人員長照繼續教育 120 積分總覽與證書明細',
-      ledgerSub: '自動統計每位同仁距離 120 積分換照還差幾點，支援一鍵匯出雙分頁統計 Excel',
-    },
     asset_quote: {
-      title: '📦 4. 廠商報價單／出貨單／財產標籤 → 場館財產清冊',
+      title: '📦 3. 廠商報價單／出貨單／財產標籤 → 場館財產清冊',
       desc: '上傳報價單 PDF 或器材照片，自動解析品名、型號、數量、單價、總金額並匯出場館財產清冊 Excel。',
       ledger: 'assets',
       ledgerTitle: '📦 自立賦能健康館財產與採購物品清冊',
       ledgerSub: '自動合計總採購金額，支援一鍵匯出財產清冊 Excel',
     },
     hr_slip: {
-      title: '🕒 5. 員工加班單／請假單／出勤簽到表掃描統計',
+      title: '🕒 4. 員工加班單／請假單／出勤簽到表掃描統計',
       desc: '拍照或上傳員工加班單／請假單／出勤表，自動累計每月加班與各假別時數並匯出 Excel。',
       ledger: 'hrLogs',
       ledgerTitle: '🕒 員工出勤／加班／請假單統計明細',
@@ -96,7 +89,8 @@
     $('#ext-cur-title').textContent = m.title;
     $('#ext-cur-desc').textContent = m.desc;
     $('#btn-ext-apply').disabled = true;
-    $('#ext-editor-box').innerHTML = '<div class="empty-hint" style="padding:48px 16px;">請從左側上傳紙本照片或 PDF，並點擊「🤖 開始 AI 智慧辨識」。</div>';
+    $('#btn-ext-apply').title = '請先完成左側「步驟 1：開始 AI 智慧辨識」';
+    $('#ext-editor-box').innerHTML = '<div class="empty-hint" style="padding:48px 16px;">請先從左側上傳紙本照片或 PDF，並點擊「🤖 步驟 1：開始 AI 智慧辨識」。</div>';
     renderLedger();
   }
 
@@ -119,19 +113,25 @@
       prev.innerHTML = `<img src="${dataUrl}" alt="預覽" /><div class="muted" style="font-size:12px;margin-top:6px;">${esc(extState.fileName)}（${kb} KB）</div>`;
     }
     $('#btn-ext-recognize').disabled = false;
+    $('#btn-ext-recognize').title = window.__ocrHasKey === false
+      ? '提醒：尚未設定 Gemini 金鑰，請先按上方「立即前往設定金鑰」'
+      : '點擊後將使用 Gemini AI 自動讀取照片／PDF 欄位';
     $('#btn-ext-apply').disabled = true;
-    $('#ext-scan-meta').textContent = '已載入檔案，請按「開始 AI 智慧辨識」';
+    $('#btn-ext-apply').title = '請先完成左側「步驟 1：開始 AI 智慧辨識」';
+    $('#ext-scan-meta').textContent = '已載入檔案，請按「步驟 1：開始 AI 智慧辨識」';
   }
 
   function renderEditor() {
     const box = $('#ext-editor-box');
     const d = extState.parsed;
     if (!d) {
-      box.innerHTML = '<div class="empty-hint" style="padding:48px 16px;">尚無辨識結果。</div>';
+      box.innerHTML = '<div class="empty-hint" style="padding:48px 16px;">尚無辨識結果，請先完成步驟 1。</div>';
       $('#btn-ext-apply').disabled = true;
+      $('#btn-ext-apply').title = '請先完成左側「步驟 1：開始 AI 智慧辨識」';
       return;
     }
     $('#btn-ext-apply').disabled = false;
+    $('#btn-ext-apply').title = '確認右側欄位無誤後，將資料正式寫入系統';
     const t = extState.scanType;
 
     if (t === 'intake_adl') {
@@ -177,12 +177,6 @@
         { k: 'description', l: '品名內容' }, { k: 'docType', l: '憑證別', w: '72px' },
         { k: 'untaxed', l: '未稅額', w: '66px', num: 1 }, { k: 'tax', l: '稅額', w: '54px', num: 1 },
         { k: 'total', l: '總額', w: '68px', num: 1 },
-      ],
-      ltc_credit: [
-        { k: 'staffName', l: '人員', w: '72px' }, { k: 'date', l: '日期', w: '94px' },
-        { k: 'courseName', l: '課程名稱' }, { k: 'category', l: '積分分類', w: '88px' },
-        { k: 'points', l: '積分點數', w: '64px', num: 1 }, { k: 'certNo', l: '認證字號', w: '105px' },
-        { k: 'organizer', l: '主辦單位', w: '95px' },
       ],
       asset_quote: [
         { k: 'date', l: '日期', w: '92px' }, { k: 'name', l: '品項名稱' },
@@ -274,20 +268,6 @@
       kpi.innerHTML = `<div class="ext-kpi-pill">累計憑證<strong>${rows.length} 筆</strong></div><div class="ext-kpi-pill">累計請款總額<strong>$${sumTot.toLocaleString()}</strong></div><div class="ext-kpi-pill">累計稅額<strong>$${sumTax.toLocaleString()}</strong></div>`;
       thead.innerHTML = '<tr><th>日期</th><th>發票號碼</th><th>廠商</th><th>會計科目</th><th>品名內容</th><th>憑證別</th><th class="num">未稅額</th><th class="num">稅額</th><th class="num">總額</th><th>操作</th></tr>';
       tbody.innerHTML = rows.length ? rows.map((r) => `<tr><td>${esc(r.date)}</td><td>${esc(r.invoiceNo)}</td><td>${esc(r.vendor)}</td><td>${esc(r.accountTitle)}</td><td>${esc(r.description)}</td><td>${esc(r.docType)}</td><td class="num">$${Number(r.untaxed || 0).toLocaleString()}</td><td class="num">$${Number(r.tax || 0).toLocaleString()}</td><td class="num"><strong>$${Number(r.total || 0).toLocaleString()}</strong></td><td><button type="button" class="btn btn-ghost btn-xs" data-del-adm="vouchers|${esc(r.id)}">🗑️</button></td></tr>`).join('') : '<tr><td colspan="10" class="center muted">尚無發票憑證紀錄，請由上方掃描加入。</td></tr>';
-    } else if (bucket === 'credits') {
-      const byStaff = {};
-      (extState.adminDb.credits || []).forEach((r) => {
-        const s = r.staffName || '未指定';
-        byStaff[s] = (byStaff[s] || 0) + (Number(r.points) || 0);
-      });
-      const pills = Object.keys(byStaff).sort().map((s) => {
-        const pt = Math.round(byStaff[s] * 10) / 10;
-        const rem = Math.max(0, Math.round((120 - pt) * 10) / 10);
-        return `<div class="ext-kpi-pill">👤 ${esc(s)}：<strong>${pt} / 120 點</strong>（尚差 ${rem}）</div>`;
-      }).join('');
-      kpi.innerHTML = pills || '<div class="ext-kpi-pill">尚無人員積分資料（目標 120 積分）</div>';
-      thead.innerHTML = '<tr><th>工作人員</th><th>日期</th><th>課程名稱</th><th>積分分類</th><th class="num">點數</th><th>認證字號</th><th>主辦單位</th><th>操作</th></tr>';
-      tbody.innerHTML = rows.length ? rows.map((r) => `<tr><td><strong>${esc(r.staffName)}</strong></td><td>${esc(r.date)}</td><td>${esc(r.courseName)}</td><td><span class="badge badge-ext">${esc(r.category)}</span></td><td class="num"><strong>${r.points}</strong></td><td>${esc(r.certNo)}</td><td>${esc(r.organizer)}</td><td><button type="button" class="btn btn-ghost btn-xs" data-del-adm="credits|${esc(r.id)}">🗑️</button></td></tr>`).join('') : '<tr><td colspan="8" class="center muted">尚無長照證書紀錄。</td></tr>';
     } else if (bucket === 'assets') {
       const sumAmt = rows.reduce((s, r) => s + (Number(r.totalPrice) || 0), 0);
       kpi.innerHTML = `<div class="ext-kpi-pill">累計品項<strong>${rows.length} 項</strong></div><div class="ext-kpi-pill">財產總金額<strong>$${sumAmt.toLocaleString()}</strong></div>`;
@@ -357,9 +337,11 @@
       $('#ext-file-preview').classList.add('hidden');
       $('#ext-file-preview').innerHTML = '';
       $('#btn-ext-recognize').disabled = true;
+      $('#btn-ext-recognize').title = '請先上傳左方紙本照片或 PDF（若尚未設定 Gemini 金鑰請先按上方設定）';
       $('#btn-ext-apply').disabled = true;
+      $('#btn-ext-apply').title = '請先完成左側「步驟 1：開始 AI 智慧辨識」';
       $('#ext-scan-meta').textContent = '';
-      $('#ext-editor-box').innerHTML = '<div class="empty-hint" style="padding:48px 16px;">請從左側上傳紙本照片或 PDF，並點擊「🤖 開始 AI 智慧辨識」。</div>';
+      $('#ext-editor-box').innerHTML = '<div class="empty-hint" style="padding:48px 16px;">請先從左側上傳紙本照片或 PDF，並點擊「🤖 步驟 1：開始 AI 智慧辨識」。</div>';
     });
 
     // Recognize with Gemini Vision (Images + Multi-Page PDF)
@@ -378,7 +360,7 @@
         extState.parsed = res.parsed;
         $('#ext-scan-meta').textContent = `✅ 辨識完成（模型：${res.model}）`;
         renderEditor();
-        toast(`✅ AI (${res.model}) 辨識完成！請核對右側資料後按「確認寫入系統」。`);
+        toast(`✅ AI (${res.model}) 辨識完成！請核對右側資料後按「步驟 2：核對無誤後寫入系統」。`);
       } catch (err) {
         $('#ext-scan-meta').textContent = `❌ ${err.message}`;
         toast(err.message, 'error');
@@ -425,7 +407,7 @@
     $('#btn-ext-export')?.addEventListener('click', async () => {
       const m = MODS[extState.scanType];
       if (!m || !m.ledger) return;
-      const kindMap = { vouchers: 'vouchers', credits: 'credits', assets: 'assets', hrLogs: 'hr' };
+      const kindMap = { vouchers: 'vouchers', assets: 'assets', hrLogs: 'hr' };
       try {
         const res = await apiJson('/api/admin-scans/export', 'POST', { kind: kindMap[m.ledger], openFolder: true });
         toast(`📥 已匯出官方 Excel：${res.fileName}`);

@@ -100,8 +100,8 @@
         {
           id: 'rules',
           icon: '💳',
-          title: '計費模式與復健計畫補助設定',
-          desc: '調整階梯收費、單一固定價、依來源計費，或設定社區復健計畫 12 次補助自付額規則。',
+          title: '計費模式與收費規則設定',
+          desc: '調整階梯收費、單一固定價或依來源類別計費規則。',
           modalTrigger: '#tab-billing .btn-open-att-billing',
         },
       ],
@@ -181,31 +181,15 @@
         {
           id: 'clinical',
           icon: '📋',
-          title: '現場個案表單掃描（基本資料＋ADL/IADL）',
+          title: '現場個案表單掃描（基本資料＋ADL/IADL＋事件）',
           desc: '上傳初評表、巴氏量表（ADL）、IADL 或特殊事件紀錄照片／PDF，辨識後寫入個案系統。',
           show: (sec) => {
             hideAllContent(sec);
             $('#ocr-hub-extended', sec)?.classList.remove('subhub-hidden', 'hidden');
-            const clinicalTypes = ['intake_adl'];
             $$('#ext-mod-grid .ext-mod-card', sec).forEach((c) => {
-              c.classList.toggle('subhub-hidden', !clinicalTypes.includes(c.dataset.stype));
+              c.classList.toggle('subhub-hidden', c.dataset.stype !== 'intake_adl');
             });
             $('#ext-mod-grid .ext-mod-card[data-stype="intake_adl"]')?.click();
-          },
-        },
-        {
-          id: 'admin',
-          icon: '🧾',
-          title: '部門行政、發票與人事財產掃描（4 種）',
-          desc: '發票收據→零用金應付憑單、長照 120 積分證書、廠商報價→財產清冊、員工加班／請假單，皆支援官方 Excel 匯出。',
-          show: (sec) => {
-            hideAllContent(sec);
-            $('#ocr-hub-extended', sec)?.classList.remove('subhub-hidden', 'hidden');
-            const adminTypes = ['invoice_voucher', 'ltc_credit', 'asset_quote', 'hr_slip'];
-            $$('#ext-mod-grid .ext-mod-card', sec).forEach((c) => {
-              c.classList.toggle('subhub-hidden', !adminTypes.includes(c.dataset.stype));
-            });
-            $('#ext-mod-grid .ext-mod-card[data-stype="invoice_voucher"]')?.click();
           },
         },
         {
@@ -296,7 +280,10 @@
     );
   }
   function hideAllContent(sec) {
-    getContentChildren(sec).forEach((el) => el.classList.add('subhub-hidden'));
+    getContentChildren(sec).forEach((el) => {
+      if (el.id === 'ocr-nokey-alert') return;
+      el.classList.add('subhub-hidden');
+    });
   }
   function showAllContent(sec) {
     getContentChildren(sec).forEach((el) => el.classList.remove('subhub-hidden'));
@@ -348,7 +335,7 @@
     bar.className = 'subhub-bar hidden';
     bar.innerHTML = `
       <div class="subhub-bar-left">
-        <button type="button" class="btn btn-outline btn-sm subhub-back-btn">← 返回【${cfg.title}】選單</button>
+        <button type="button" class="btn btn-outline btn-sm subhub-back-btn">📋 功能總覽</button>
         <span class="subhub-sep">›</span>
         <strong class="subhub-cur-label"></strong>
       </div>
@@ -416,6 +403,10 @@
       setTimeout(() => enterSub('line', 'notice'), 50);
     });
     document.addEventListener('click', (e) => {
+      if (e.target.closest('#home-go-am, #home-go-pm')) {
+        window.__subhubDeep = { tabId: 'attendance', subId: 'checkin', ts: Date.now() };
+        setTimeout(() => enterSub('attendance', 'checkin'), 40);
+      }
       const goStat = e.target.closest('[data-go-stat]');
       if (goStat) {
         const sv = goStat.dataset.goStat || 'monthly';
@@ -426,15 +417,9 @@
         window.__subhubDeep = { tabId: 'notice', subId: 'holiday', ts: Date.now() };
         setTimeout(() => enterSub('notice', 'holiday'), 40);
       }
-      // Clicking an already-active top nav tab resets back to its sub-feature menu!
-      const navBtn = e.target.closest('.nav-tab');
-      if (navBtn && navBtn.dataset.tab && HUB_CONFIG[navBtn.dataset.tab]) {
-        const tid = navBtn.dataset.tab;
-        setTimeout(() => showHub(tid), 10);
-      }
     }, true);
 
-    // Watch tab-panel class transitions (e.g., from Home Dashboard cards) -> show clean sub-hub unless deep-linked
+    // Watch tab-panel class transitions -> open hub overview menu first unless deep-linked
     Object.keys(HUB_CONFIG).forEach((tabId) => {
       const sec = $(`#tab-${tabId}`);
       if (!sec) return;

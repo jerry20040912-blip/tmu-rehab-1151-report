@@ -704,6 +704,32 @@
       });
     }
 
+    if (method === 'GET' && path === '/api/exports/list') {
+      return jsonResp({
+        ok: true,
+        rootPath: '桌面\\【個案系統】\\匯出報表（示範沙盒）',
+        categories: ['個案服務基本資料', '月結統計', '個案Excel'],
+        files: [
+          { relPath: '個案服務基本資料/個案服務基本資料(含契約內容)_示範.xlsx', category: '個案服務基本資料', fileName: '個案服務基本資料(含契約內容)_示範.xlsx', ext: '.xlsx', sizeBytes: 40234, modifiedAt: todayIso() + ' 14:15:00', downloadUrl: '#demo' },
+          { relPath: '月結統計/自立賦能健康館_月結統計_示範.xlsx', category: '月結統計', fileName: '自立賦能健康館_月結統計_示範.xlsx', ext: '.xlsx', sizeBytes: 28410, modifiedAt: todayIso() + ' 14:10:00', downloadUrl: '#demo' },
+        ],
+      });
+    }
+
+    if (method === 'POST' && path === '/api/exports/open-folder') {
+      return jsonResp({ ok: true, demoMode: true });
+    }
+
+    if (method === 'POST' && path === '/api/export-basic-info') {
+      return jsonResp({
+        ok: true,
+        demoMode: true,
+        count: (st.cases || []).length,
+        fileName: '個案服務基本資料(含契約內容)_示範.xlsx',
+        message: '示範模式已模擬產出《個案服務基本資料(含契約內容)》Excel（正式環境會產生含 40 欄公式與格式的 .xlsx 並存至匯出報表\\個案服務基本資料\\）',
+      });
+    }
+
     if (method === 'POST' && /^\/api\/(export-monthly-report|export-weekly-report|export-billing|export-docx|sync-main-excel|reimport-excel)$/.test(path)) {
       return jsonResp({
         ok: true,

@@ -18,7 +18,7 @@
 
   const ocr = {
     hasKey: false,
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.5-flash-lite',
     cases: [],
     files: [],
     knownKeys: new Set(),
@@ -105,13 +105,17 @@
     try {
       const res = await api('/api/ocr/config');
       ocr.hasKey = !!res.hasKey;
-      ocr.model = res.model || 'gemini-2.5-flash';
-      $('#ocr-model-sel').value = ocr.model;
+      const sel = $('#ocr-model-sel');
+      const rawM = res.model && res.model !== 'gemini-2.5-flash' ? res.model : 'gemini-3.5-flash-lite';
+      const hasOpt = sel ? Array.from(sel.options).some((o) => o.value === rawM) : false;
+      ocr.model = hasOpt ? rawM : 'gemini-3.5-flash-lite';
+      if (sel) sel.value = ocr.model;
       updateKeyBadge(res.hasKey, res.maskedKey);
     } catch {}
   }
 
   function updateKeyBadge(hasKey, masked) {
+    window.__ocrHasKey = !!hasKey;
     const b = $('#ocr-key-status');
     if (hasKey) {
       b.className = 'badge badge-sent';
@@ -120,6 +124,8 @@
       b.className = 'badge badge-warn';
       b.textContent = '⚠️ 尚未設定 Gemini API Key';
     }
+    const alertEl = $('#ocr-nokey-alert');
+    if (alertEl) alertEl.classList.toggle('hidden', !!hasKey);
   }
 
   async function scanFolders(autoRecognizeNew = false) {
@@ -543,6 +549,17 @@
   }
 
   function bindEvents() {
+    $('#btn-ocr-goto-key')?.addEventListener('click', () => {
+      if (typeof window.subhubEnter === 'function') window.subhubEnter('ocr', 'apikey');
+      setTimeout(() => {
+        const inp = $('#ocr-api-key');
+        if (inp) {
+          inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          inp.focus();
+        }
+      }, 90);
+    });
+
     $('#btn-save-ocr-cfg').addEventListener('click', async () => {
       const apiKey = $('#ocr-api-key').value.trim();
       const model = $('#ocr-model-sel').value;

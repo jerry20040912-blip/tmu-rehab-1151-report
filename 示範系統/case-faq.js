@@ -8,14 +8,24 @@
       tag: '🛑 超級重要',
       q: '電腦裡面哪些資料夾「絕對不可以刪掉或改名」？裡面分別存什麼？',
       html: `整理電腦桌面時，下面這 <b>7 個位置</b>只要刪掉、剪下搬家或改名，系統就會找不到資料：<ol>
-        <li><b>桌面\\【個案系統】\\個案系統資料\\</b>：存全館每位長輩的個人資料（11 張評估表：基本資料、ADL 巴氏量表、體能測試、器材負重、每天訓練紀錄），以及「結案個案」、「已刪除個案」留底。<span style="color:#b91c1c;font-weight:700;">刪掉＝全部長輩電子病歷消失！</span></li>
-        <li><b>桌面\\【個案系統】\\幸福學苑作業系統\\data\\</b>：存每日點名紀錄、收費方式、每週固定班表、主責名單（<code>db.json</code>）、行政掃描明細（<code>admin_scans.json</code>）、停課公告範本（<code>template_notice.docx</code>）與自動備份（<code>backups\\</code>）。<span style="color:#b91c1c;font-weight:700;">刪掉＝點名與帳務紀錄歸零！</span></li>
-        <li><b>桌面\\【個案系統】\\幸福學苑作業系統\\（整個資料夾）</b>：整合系統的主程式引擎與 <code>匯出報表\\</code>，搬走或刪掉會讓桌面綠色星星捷徑「★自立賦能健康館整合系統」整個打不開。</li>
+        <li><b>桌面\\【個案系統】\\個案系統資料\\</b>：存全館每位長輩的個人資料（11 張評估表：基本資料、收案基準、ADL 巴氏量表、體能測試、器材負重、每天訓練紀錄），以及「結案個案」、「已刪除個案」留底。<span style="color:#b91c1c;font-weight:700;">刪掉＝全部長輩電子病歷消失！</span></li>
+        <li><b>桌面\\【個案系統】\\幸福學苑作業系統\\data\\</b>：存每日點名與請假紀錄、收費規則、每週固定班表、主責名單（<code>db.json</code>）、停課公告範本（<code>template_notice.docx</code>）、系統運作紀錄（<code>server.log</code>）與自動備份（<code>backups\\</code>）。<span style="color:#b91c1c;font-weight:700;">刪掉＝點名與帳務紀錄歸零！</span></li>
+        <li><b>桌面\\【個案系統】\\幸福學苑作業系統\\（整個資料夾）</b>：整合系統的後台引擎、網頁程式與 <code>匯出報表\\</code>，搬走或刪掉會讓捷徑「★自立賦能健康館整合系統」整個打不開。</li>
         <li><b>桌面\\TUG\\（及裡面每位長輩姓名的子資料夾）</b>：存所有長輩從初評到複評拍好的 TUG 走路影片，刪掉就無法播放雙影片對比。</li>
         <li><b>桌面\\【個案系統】底下的三個掃描夾（器材設定表\\、體能測試表\\、賦能活動實施紀錄表\\）</b>：存手寫表單拍照待入檔照片，以及核對後自動歸檔的「已入檔\\」歷史原圖。</li>
-        <li><b>桌面\\★交接資料\\...\\每月使用次數〈收費統計表〉_含查詢.xlsx（及行愛記帳單夾）</b>：網頁按「📤 同步寫回主 Excel」及開立每月記帳單時指定讀寫的檔案，不可隨意改名。</li>
+        <li><b>桌面\\★交接資料\\...\\每月使用次數〈收費統計表〉_含查詢.xlsx（及行愛記帳單夾）</b>：從右上角「⚙️ 進階 Excel 同步 ▾ → 將網站資料寫回主 Excel」及開立每月記帳單時指定讀寫的檔案，不可隨意改名。</li>
         <li><b>桌面\\自立賦能健康館\\公告\\ 與 桌面\\【個案系統】\\自立賦能健康館個案系統_整合版.html</b>：前者存印出的停課公告 Word 檔，後者是未來伺服器若壞掉時離線開啟個案資料的單機備援檔。</li>
       </ol>`
+    },
+    {
+      cat: 'daily',
+      tag: '🧭 介面導覽',
+      q: '第一次點進分頁怎麼直接就是操作畫面？右上角「🟢 所有修改已自動存檔」和「⚙️ 進階 Excel 同步」是什麼？',
+      html: `<ul>
+        <li><b>一按就進主畫面</b>：點「📝 出席統計系統」、「📊 月結與每週統計」、「🧾 個人每月使用明細」、「🖨️ 停課公告印製」、「📷 紙本表單辨識入檔」或「👥 個案與主責名單」，都會直接打開最常用的畫面；想切同一區的其他功能就點上方小切換鈕，想看整區卡片介紹可點左上角 <b>「📋 功能總覽」</b>。</li>
+        <li><b>🟢 所有修改已自動存檔（兼連線心跳燈）</b>：每次點名、請假、改名單或編輯個案都會立刻自動寫進本機資料庫，系統每 10 秒會檢查一次後台是否活著。如果後台意外斷線，這顆綠燈會立刻變成 <b>「🔴 後台已斷線（點此恢復）」</b> 提前警告您！</li>
+        <li><b>⚙️ 進階 Excel 同步 ▾</b>：平時都已經自動存檔，這個下拉選單不用每天按；只有當您「另外直接打開 Excel 改過總表」或要手動更新主統計表時，才打開它按「📤 將網站資料寫回主 Excel」或「🔄 從主 Excel 重新讀入」。</li>
+      </ul>`
     },
     {
       cat: 'daily',
@@ -32,102 +42,117 @@
     {
       cat: 'daily',
       tag: '📝 每日點名',
-      q: '每天早上或下午點名怎麼點？如果有人臨時補課、請假或固定班表要改怎麼辦？',
+      q: '每天早上或下午點名怎麼點？請假、補課或固定班表要改怎麼辦？',
+      html: `<ol>
+        <li><b>① 確認名單狀態</b>：進「📝 出席統計系統」選好日期與上午／下午時段，固定名單會自動帶出；沒來的人可改按<b>「未到」</b>或<b>「請假」</b>（請假不計費，只留紀錄）。</li>
+        <li><b>② 今天臨時來上課的人</b>：在下方<b>「＋ 今天臨時來上課的人（補課／調課／臨時加人）」</b>直接點選姓名即可加進這場。</li>
+        <li><b>③ 最後按右下角</b>：點<b>「✅ 送出今日點名（X 筆）」</b>就同步更新月結、每週出席與個人使用明細！</li>
+        <li><b>修改以後每週固定班表</b>：調整好當場名單後點清單右上角<b>「📌 設為以後每週固定班表」</b>，或點右上角<b>「🗓️ 管理每週預設排班」</b>一次勾選星期一～六固定學員。</li>
+      </ol>`
+    },
+    {
+      cat: 'daily',
+      tag: '💾 存檔與跨頁改計費',
+      q: '在個案系統改資料怎麼沒看到存檔鈕？想改床號或計費金額要去哪改？',
       html: `<ul>
-        <li><b>每日快速點名</b>：進「📝 出席統計系統」選好日期與上午／下午時段，預設名單會自己跑出來，點一下切換「出席／遲到／早退／調課／補課／未到」就自動存好。</li>
-        <li><b>臨時來上課或補課</b>：點清單下方「臨時加選學員」中的姓名即可加進這場。</li>
-        <li><b>修改每週固定班表</b>：點右上角<b>「🗓️ 管理每週預設排班」</b>勾選星期一～六上午／下午常來長輩，存檔後以後每週點名都會自動帶出。</li>
+        <li><b>完全不用找存檔鍵</b>：個案系統內每填完一格、點完一個勾選框都會<b>自動即時存檔</b>，上方會顯示「已儲存 HH:MM」；打錯字點右上方<b>「↶ 復原」</b>可退回最多 50 步。</li>
+        <li><b>一秒修改計費金額／床號／主責</b>：在個案系統看某位長輩時，不用自己跳出去找名單！直接點右上方<b>「💳 改計費/床號」</b>就能開啟設定視窗；點<b>「📊 出席收費」</b>可直接看該位長輩的歷次上課與收費明細。</li>
       </ul>`
     },
     {
       cat: 'daily',
-      tag: '💾 存檔與復原',
-      q: '個案系統打字改完表單，怎麼找不到「存檔」按鈕？寫錯字可以復原嗎？',
+      tag: '🗑️ 結案與誤刪救回',
+      q: '長輩請長假、停課或結案一定要填原因嗎？不小心按到「刪除」怎麼救回來？',
       html: `<ul>
-        <li><b>完全不用找存檔鍵</b>：每填完一格、點完一個勾選框，系統都會<b>自動即時存檔</b>，上方會看到「已儲存 HH:MM」。</li>
-        <li><b>打錯字想反悔</b>：點個案系統右上角<b>「↶ 復原」</b>按鈕，就能一步步退回剛才的內容（最多可復原 50 步）。</li>
-      </ul>`
-    },
-    {
-      cat: 'daily',
-      tag: '🗑️ 誤刪救回',
-      q: '不小心按到「刪除」某位長輩，或是設成「結案／暫停服務」後要怎麼救回來？',
-      html: `<ul>
-        <li><b>暫時停課／請長假／畢業結案</b>：千萬別直接刪除！請到「👥 個案與主責名單」點該位學員的<b>「服務狀態」</b>，或於個案系統右上方按<b>「結案／停服」</b>選擇原因（實體檔自動搬進「結案個案」夾），日後回來隨時可一鍵恢復服務。</li>
-        <li><b>不小心按到「🗑️ 刪除」</b>：放心！資料不會消失！到「👥 個案與主責名單」最下方打開<b>「🗑️ 已刪除個案留底區」</b>按「↩️ 還原」（個案系統誤刪則點左側下方「🗑️ 刪除」按鈕還原）。</li>
-        <li><b>重大誤改想回溯整份資料庫</b>：可從 <code>桌面\\【個案系統】\\幸福學苑作業系統\\data\\backups\\</code> 複製出事前的 <code>db_YYYYMMDD_*.json</code> 覆蓋回 <code>data\\db.json</code>。</li>
+        <li><b>暫停／停服／結案（原因可不填）</b>：千萬別直接刪除！請在「👥 個案與主責名單」點<b>「⏸ 結案/停服」</b>，或在個案系統右上方按<b>「結案／停服」</b>選擇狀態；<b>「主要原因」為選填，可不填直接按「✅ 確認儲存狀態」</b>（實體檔會自動收到「結案個案」夾）。日後長輩回來只要按「▶️ 恢復/異動」或「▶️ 恢復服務」就能一鍵回來！</li>
+        <li><b>不小心按到「🗑️ 刪除」</b>：放心！資料不會消失！到「👥 個案與主責名單」下方展開<b>「🗑️ 已刪除個案留底區」</b>按「↩️ 還原」（個案系統誤刪則點左下角「🗑️ 刪除留底」還原）。</li>
+        <li><b>重大誤改想回溯整份資料庫</b>：可從 <code>桌面\\【個案系統】\\幸福學苑作業系統\\data\\backups\\</code> 複製事前的 <code>db_YYYYMMDD_*.json</code> 覆蓋回 <code>data\\db.json</code>。</li>
       </ul>`
     },
     {
       cat: 'fix',
       tag: '📊 Excel 同步失敗',
-      q: '按右上角「📤 同步寫回主 Excel」跳出紅字寫不進去怎麼辦？',
+      q: '從「⚙️ 進階 Excel 同步 ▾ → 將網站資料寫回主 Excel」跳出紅字寫不進去怎麼辦？',
       html: `<p><b>99% 的原因只有一個：</b>電腦下方工具列還開著《每月使用次數〈收費統計表〉_含查詢.xlsx》沒關！</p>
-      <p>Windows 只要看到某個 Excel 檔正在被開啟，就會鎖住不讓網頁寫入。只要<b>先把 Microsoft Excel 存檔完全關閉</b>，再回到網頁點一次「📤 同步寫回主 Excel」就立刻成功！（每次同步前系統都會先備份，不用怕寫壞）</p>`
+      <p>Windows 只要看到某個 Excel 檔正在被開啟，就會鎖住不讓程式寫入。只要<b>先把 Microsoft Excel 存檔完全關閉</b>，再回網頁執行一次寫回就立刻成功！（每次同步前系統都會自動建立安全備份）</p>`
     },
     {
       cat: 'fix',
-      tag: '🔴 紅字權限',
-      q: '個案系統左下角出現紅字「儲存失敗（請重新選擇資料夾）」怎麼辦？',
+      tag: '🔴 後台斷線或紅字',
+      q: '右上角變成「🔴 後台已斷線」，或送出時跳出後台斷線／儲存失敗怎麼辦？',
       html: `<ul>
-        <li><b>如果你是用「整合系統」（網址是 localhost:8765）</b>：代表背景伺服器暫時沒連上或需要重整，先按瀏覽器左上角<b>重新整理（F5）</b>確認連線；如果還是沒恢復，請看「系統打不開」那一題重開背景引擎。</li>
-        <li><b>如果你是單獨直接點開桌面上的 HTML 檔</b>：瀏覽器更新或重開機後會忘記編輯權限，點左側下方<b>「⚙️ 資料夾・同步・匯出入工具 → 選擇」</b>重新指定 <code>桌面\\【個案系統】\\個案系統資料</code> 並點「允許編輯」即可。</li>
+        <li><b>先看右下角工作列系統列</b>：確認有沒有綠底白字<b>「自」</b>小圖示。如果沒有，代表背景服務被關閉或重開機後尚未啟動，到 <code>桌面\\【個案系統】</code> 重新雙擊<b>「★自立賦能健康館整合系統」</b>叫醒即可（再按一下右上角紅燈或 F5 就會變回綠燈，原本畫面上沒送出的資料可以重新按送出）。</li>
+        <li><b>如果您是單獨直接打開舊版離線 HTML 檔</b>：瀏覽器重開後會忘記授權，點左下角<b>「⚙️ 工具 → 選擇」</b>重新選取 <code>桌面\\【個案系統】\\個案系統資料</code> 並允許編輯即可。</li>
       </ul>`
     },
     {
       cat: 'vid',
-      tag: '🎬 TUG 影片與自動改檔名',
-      q: 'TUG 走路影片丟進電腦要自己改檔名嗎？為什麼有時在「🌟 體能進步成果」看不到？',
-      html: `<p><b>✨ 系統會自動幫你改檔名＋分類歸檔！</b>只要整合系統（Port 8765）啟動著，你不用自己手動改檔名：</p>
+      tag: '🎬 進步成果與傳 LINE',
+      q: '「🌟 體能進步成果」頁的圖卡、對比影片跟成長回顧怎麼傳到 LINE？',
+      html: `<ul>
+        <li><b>💬 傳進步圖卡到 LINE</b>：會自動畫好體能進步總結圖卡 PNG、<b>直接把圖片複製進剪貼簿</b>，並幫您切到電腦版 LINE 搜尋該位個案；進入聊天室後按 <b>Ctrl + V</b> 就能把圖片貼上傳送！（若只想存檔不開 LINE，點旁邊的<b>「💾 僅下載圖卡」</b>）</li>
+        <li><b>🎬 製作＆傳送對比影片</b>：點擊後會先開啟設定視窗讓您確認起跑點與播放倍速，再選擇「💾 僅製作並下載」或「💬 一鍵製作並傳送 LINE」；下方全部影片列表預設收合，點<b>「▸ 快速切換全部影片」</b>即可展開挑選放左側或右側。</li>
+        <li><b>✨ 賦能成長回顧</b>：用全螢幕動畫播放入館至今的里程碑，最後一頁也能直接按「💬 一鍵複製回顧圖卡切到 LINE」。</li>
+        <li><b>側欄暖色「TUG 變慢 +X秒」徽章</b>：代表最新測驗秒數比初次稍慢，提醒團隊多留意訓練強度或身體狀況。</li>
+      </ul>`
+    },
+    {
+      cat: 'vid',
+      tag: '🎥 TUG 自動改檔名',
+      q: 'TUG 走路影片丟進電腦要自己改檔名嗎？為什麼有時在進步成果頁看不到？',
+      html: `<p><b>✨ 系統會自動幫你改檔名＋分類歸檔！</b>只要整合系統啟動著，您不用自己手動改檔名：</p>
       <ol>
         <li><b>自動改檔名與歸檔規則</b>：把拍好的 TUG 影片（支援 <code>.mp4 / .mov / .m4v / .webm / .mkv / .avi</code>）放進 <code>桌面\\TUG\\</code> 或長輩子資料夾後，系統會自動辨識影片畫面姓名／小白板與日期，整理並重新命名為：<br><code>TUG\\&lt;姓名&gt;\\YYYYMMDD_&lt;姓名&gt;TUG_&lt;n&gt;.&lt;ext&gt;</code>（例如 <code>20261222_王○○TUG_1.mp4</code>）。</li>
-        <li><b>如果一直沒出現在畫面上怎麼辦？</b>請確認：<br>• <code>桌面\\TUG\\</code> 裡的長輩子資料夾名稱必須跟系統裡的<b>長輩姓名「一字不差」</b>；<br>• 若影片畫面沒有清楚拍到名字，可直接放進對應姓名的子資料夾，再到「📁 個案系統」左下角「⚙️ 工具」按 🔄 <b>重新掃描</b>即可！</li>
+        <li><b>如果一直沒出現在畫面上怎麼辦？</b>請確認：<br>• <code>桌面\\TUG\\</code> 裡的長輩子資料夾名稱必須跟系統裡的<b>長輩姓名「一字不差」</b>；<br>• 若影片畫面沒有清楚拍到名字，可直接放進對應姓名的子資料夾，再到「📁 個案系統」左下角按 🔄 <b>重新檢查影片</b>即可！</li>
       </ol>`
     },
     {
       cat: 'vid',
-      tag: '📈 體能與明細／公告',
-      q: '評價表、個人每月明細跟停課公告怎麼用？還需要自己算或排版嗎？',
+      tag: '📦 匯出中心與報表',
+      q: '所有 Excel、個人明細、停課公告要從哪裡一次下載？評價表需要自己算嗎？',
       html: `<ul>
-        <li><b>評價表＆進步趨勢圖</b>：全自動帶入！第 1 次初評雙趟依 Polaris 規則取較差、第 2 次起取較佳，系統自己算好並畫折線圖。</li>
-        <li><b>🧾 個人每月使用明細</b>：勾選學員後右邊直接排好 A4 對帳明細表，可整批列印或匯出。</li>
-        <li><b>🖨️ 停課公告印製</b>：挑國定假日或停課區間，會自動套用館內 <code>template_notice.docx</code> 範本產出排版好之 Word 公告。</li>
+        <li><b>📦 匯出中心</b>：點上方分頁「📦 匯出中心」可一次下載全館各類 Excel／Word 報表（把滑鼠移到報表按鈕上還會先預覽表格長什麼樣子），下方也能直接搜尋打開過去匯出的歷史檔案。</li>
+        <li><b>評價表與計分方式</b>：全自動帶入！進步成果頁預設「採計方式：評價表規則（初測取較差／複測取較佳）」，完全比照 Polaris 評估規則，也可隨時切換為「每次最佳成績」。</li>
+        <li><b>🖨️ 停課公告印製</b>：挑選國定假日或停課區間後，可選擇列印 A4 或匯出 Word（<code>.docx</code>），勾選「列印或匯出 Word 時自動把停課日寫入每日出席登錄行事曆」就不怕排班誤點。</li>
       </ul>`
     },
     {
       cat: 'vid',
       warn: true,
-      tag: '📷 自動改檔名與隱私',
-      q: '紙本拍照丟進資料夾會自動改檔名嗎？哪些東西「不要」丟給雲端 AI？',
+      tag: '📷 AI 掃描與隱私',
+      q: '紙本表單怎麼掃描入檔？沒有設定 Gemini 金鑰怎麼辦？哪些資料不能丟雲端 AI？',
       html: `<ul>
-        <li><b>✨ 放進三個掃描資料夾就會「自動改檔名」</b>：把拍照或掃描後的表單（支援 JPG/PNG/PDF）放進 <code>桌面\\【個案系統】</code> 底下的 <code>體能測試表\\</code>、<code>器材設定表\\</code> 或 <code>賦能活動實施紀錄表\\</code>，只要整合系統啟動著，系統就會自動辨識表單姓名與日期並重新命名為標準格式：<br><code>YYYYMMDD_&lt;姓名&gt;_體能測試表.&lt;ext&gt;</code> ／ <code>YYYYMMDD_&lt;姓名&gt;_器材設定表.&lt;ext&gt;</code> ／ <code>YYYYMMDD_&lt;姓名&gt;_賦能活動實施紀錄表.&lt;ext&gt;</code>。</li>
-        <li><b>三資料夾自動監看入檔</b>：系統每 5 秒會偵測新檔案跳出提醒，進到「📷 紙本表單辨識入檔 → 三資料夾自動監看」即可採「左圖右表」核對寫入個案資料，完成後原圖會自動移進「<code>已入檔\\</code>」資料夾收好！</li>
-        <li><b>🛑 雲端 AI 隱私紅線</b>：有拍到<b>長輩真實姓名、身分證字號、地址電話、病歷</b>的照片，若未經醫院資安審查與個案／家屬書面同意，<b>請勿丟入雲端 AI 辨識</b>！只有發票收據、廠商報價單、長照 120 積分證書、員工請假單等無病患個資的行政單據可直接用 AI 掃描建帳。</li>
+        <li><b>沒設定金鑰會提醒</b>：進到「📷 紙本表單辨識入檔中心」若還沒填 Google Gemini API Key，畫面上方會亮黃色提醒條，按<b>「🔑 立即前往設定金鑰」</b>即可填入並儲存免費金鑰。</li>
+        <li><b>個案表單掃描（兩步驟）</b>：把初評表／ADL／IADL／特殊事件照片或 PDF 上傳（也可直接按 Ctrl+V 貼上截圖）→ 按<b>「🤖 步驟 1：開始 AI 智慧辨識」</b> → 微調確認後按<b>「✅ 步驟 2：核對無誤後寫入系統」</b>。</li>
+        <li><b>✨ 三資料夾自動監看與改檔名</b>：把紙本拍照丟進 <code>桌面\\【個案系統】</code> 底下的 <code>體能測試表\\</code>、<code>器材設定表\\</code> 或 <code>賦能活動實施紀錄表\\</code>，系統會自動辨識改名為標準格式並跳出待核對通知，核對完原圖會自動移進「<code>已入檔\\</code>」夾收好！</li>
+        <li><b>🛑 雲端 AI 隱私紅線</b>：拍到<b>長輩真實姓名、身分證字號、地址電話、病歷</b>之圖片，若未經醫院資安審查與個案／家屬書面同意，請務必改採人工手動建檔或先遮蔽敏感個資再掃描！</li>
       </ul>`
     },
     {
       cat: 'fix',
-      tag: '🧯 系統打不開',
+      tag: '🧯 系統打不開／自救',
       q: '雙擊桌面捷徑沒反應，或網頁出現「無法連上網站 localhost:8765」怎麼救？',
       html: `<ol>
-        <li>按鍵盤 <b>Ctrl + Shift + Esc</b> 打開「工作管理員」，找到正在背景執行的 <code>PowerShell</code>（Windows PowerShell）按「結束工作」。</li>
-        <li>回到桌面「【個案系統】」重新雙擊 <b>「★自立賦能健康館整合系統」</b> 即可正常開啟。</li>
-        <li>如果想看看為什麼啟動失敗，可雙擊 <code>幸福學苑作業系統\\★啟動幸福學苑作業系統.bat</code> 看視窗裡的紅字錯誤訊息。</li>
-        <li><b>最壞情況零鎖死保底</b>：就算未來整套網頁打不開，仍可直接打開《每月使用次數〈收費統計表〉_含查詢.xlsx》照常點名算錢，或單獨點開桌面「<code>自立賦能健康館個案系統_整合版.html</code>」離線檢視所有個案資料！</li>
+        <li><b>先檢查右下角系統列小圖示</b>：找看看 Windows 工作列右下角（或點 <code>^</code> 隱藏圖示）有沒有綠底白字<b>「自」</b>圖示，點右鍵可看<b>「📋 查看運作日誌 (server.log)」</b>、按<b>「🔄 重啟工作引擎」</b>或先按<b>「⏻ 安全結束後台系統」</b>再重開。</li>
+        <li><b>若捷徑重擊仍卡住</b>：按 <b>Ctrl + Shift + Esc</b> 開啟「工作管理員」，結束背景殘留的 <code>Windows PowerShell</code> 工作後，回到 <code>桌面\\【個案系統】</code> 重新雙擊 <b>「★自立賦能健康館整合系統」</b>。</li>
+        <li><b>看啟動錯誤訊息</b>：可雙擊 <code>幸福學苑作業系統\\★啟動幸福學苑作業系統.bat</code> 或檢視 <code>data\\server.log</code>。</li>
+        <li><b>零鎖死保底</b>：就算整套網頁打不開，仍可直接打開《每月使用次數〈收費統計表〉_含查詢.xlsx》照常計費，或用獨立單機版「<code>自立賦能健康館個案系統_整合版.html</code>」離線開啟個案檔案！</li>
       </ol>`
     },
     {
       cat: 'ps',
       tag: '💻 PowerShell',
-      q: '怎麼打開 PowerShell 查看系統狀態、重開引擎，或一鍵複製備份？',
+      q: '怎麼打開 PowerShell 查看系統狀態、重開引擎、跑測試，或一鍵複製備份？',
       html: `<p>打開 <code>桌面\\【個案系統】\\幸福學苑作業系統</code> 資料夾 → 點上方路徑白條 → 輸入 <code>powershell</code> 按 Enter 即可開啟終端機。常用指令（點右側直接複製）：</p>
-      <div><b>1. 檢查 Port 8765 系統引擎有無活著：</b></div>
+      <div><b>1. 檢查 Port 8765 多執行緒引擎有無活著：</b></div>
       <div class="gfaq-cmd"><span>Invoke-RestMethod http://localhost:8765/api/health</span><button type="button" class="gfaq-copy">📋 複製</button></div>
       <div><b>2. 關掉背景卡住的舊 PowerShell 引擎：</b></div>
       <div class="gfaq-cmd"><span>Get-Process powershell | Where-Object { $_.Id -ne $PID } | Stop-Process -Force</span><button type="button" class="gfaq-copy">📋 複製</button></div>
-      <div><b>3. 手動顯示視窗啟動並看錯誤訊息（加 Bypass 解決停用指令碼紅字）：</b></div>
+      <div><b>3. 手動啟動背景常駐系統列版本（或顯示視窗偵錯）：</b></div>
       <div class="gfaq-cmd"><span>powershell -NoProfile -ExecutionPolicy Bypass -File "server.ps1" -Port 8765 -OpenBrowser</span><button type="button" class="gfaq-copy">📋 複製</button></div>
-      <div><b>4. 一鍵幫整個【個案系統】複製日期備份到桌面：</b></div>
+      <div><b>4. 執行系統全流程自動化體檢腳本（檢查全部畫面與示範版無報錯）：</b></div>
+      <div class="gfaq-cmd"><span>powershell -STA -NoProfile -ExecutionPolicy Bypass -File "tests\\e2e_verify.ps1"</span><button type="button" class="gfaq-copy">📋 複製</button></div>
+      <div><b>5. 一鍵幫整個【個案系統】複製日期備份到桌面：</b></div>
       <div class="gfaq-cmd"><span>Copy-Item "$env:USERPROFILE\\Desktop\\【個案系統】" "$env:USERPROFILE\\Desktop\\個案系統備份_$(Get-Date -Format yyyyMMdd)" -Recurse</span><button type="button" class="gfaq-copy">📋 複製</button></div>`
     },
     {
@@ -159,7 +184,7 @@
         <li><b>抓出硬碟裡佔空間最大的前 10 個肥大檔案</b>：
           <div class="gfaq-cmd"><span>Get-ChildItem -Recurse -File | Sort-Object Length -Descending | Select-Object -First 10 Name, @{N="MB";E={[math]::Round($_.Length/1MB,1)}}, DirectoryName</span><button type="button" class="gfaq-copy">📋 複製</button></div>
         </li>
-        <li><b>把資料夾檔案清冊一秒存成 Excel CSV 表格（或用 Set-Clipboard 送剪貼簿）</b>：
+        <li><b>把資料夾檔案清冊一秒存成 Excel CSV 表格</b>：
           <div class="gfaq-cmd"><span>Get-ChildItem -Recurse -File | Select-Object Name, LastWriteTime, Length | Export-Csv "檔案清單.csv" -NoTypeInformation -Encoding UTF8</span><button type="button" class="gfaq-copy">📋 複製</button></div>
         </li>
         <li><b>比對兩份檔案是不是 100% 一模一樣（SHA256 驗證）</b>：
@@ -218,7 +243,7 @@
       return (it.q + ' ' + it.tag + ' ' + it.html.replace(/<[^>]+>/g, ' ')).toLowerCase().includes(q);
     });
     if (!matched.length) {
-      list.innerHTML = '<div style="padding:32px;text-align:center;color:#64748b;background:#fff;border-radius:12px;border:1px solid #e2e8f0;">找不到符合關鍵字的問題，試試改搜「資料夾」、「Excel」、「影片」或點上方「全部問題」。</div>';
+      list.innerHTML = '<div style="padding:32px;text-align:center;color:#64748b;background:#fff;border-radius:12px;border:1px solid #e2e8f0;">找不到符合關鍵字的問題，試試改搜「資料夾」、「Excel」、「影片」、「斷線」或點上方「全部問題」。</div>';
       return;
     }
     list.innerHTML = matched.map((it, idx) => `
@@ -237,17 +262,17 @@
         <div class="gfaq-hero">
           <div>
             <h2>💡 我猜你會遇到的問題（白話操作指南 ＆ 自救小幫手）</h2>
-            <p>不用翻厚厚的說明書！直接點想看的狀況，或輸入關鍵字馬上找解法（內含 PowerShell 與 agy 一鍵複製指令）。</p>
+            <p>不用翻厚厚的說明書！直接點想看的狀況，或輸入關鍵字馬上找解法（內含最新系統列檢查、LINE 傳圖卡、與一鍵複製指令）。</p>
           </div>
         </div>
         <div class="gfaq-toolbar">
-          <input type="search" id="gfaq-search" class="gfaq-search" placeholder="🔍 搜尋關鍵字（例：資料夾、刪掉、Excel、影片、紅字、PowerShell、agy...）" autocomplete="off" />
+          <input type="search" id="gfaq-search" class="gfaq-search" placeholder="🔍 搜尋關鍵字（例：資料夾、請假、結案、LINE、圖卡、斷線、Excel、影片...）" autocomplete="off" />
           <div class="gfaq-cats" id="gfaq-cats">
             <button type="button" class="gfaq-cat-pill on" data-gfaq-cat="all">全部問題（${FAQ_ITEMS.length}）</button>
             <button type="button" class="gfaq-cat-pill" data-gfaq-cat="folder">🛑 絕對不能刪的資料夾</button>
-            <button type="button" class="gfaq-cat-pill" data-gfaq-cat="daily">🆕 建檔／點名／存檔</button>
-            <button type="button" class="gfaq-cat-pill" data-gfaq-cat="vid">🎬 體能／影片／掃描</button>
-            <button type="button" class="gfaq-cat-pill" data-gfaq-cat="fix">🔧 紅字／當掉自救</button>
+            <button type="button" class="gfaq-cat-pill" data-gfaq-cat="daily">🆕 導覽／點名／結案</button>
+            <button type="button" class="gfaq-cat-pill" data-gfaq-cat="vid">🎬 成果圖卡／影片／掃描</button>
+            <button type="button" class="gfaq-cat-pill" data-gfaq-cat="fix">🔧 斷線／紅字自救</button>
             <button type="button" class="gfaq-cat-pill" data-gfaq-cat="ps">💻 PowerShell ＆ agy</button>
           </div>
         </div>

@@ -294,8 +294,13 @@
     return opts.join('');
   }
 
+  const localTodayIso = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
   function renderActionRowHtml(act, idx) {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localTodayIso();
     const at = act.actionType || 'leave';
     const dt = act.date || today;
     const slot = act.timeSlot || '0900-1200';
@@ -782,7 +787,7 @@
         const defCli = (entry.matchedClients && entry.matchedClients[0]?.name) || '';
         const idx = $$('.ls-action-row', box).length;
         box.insertAdjacentHTML('beforeend', renderActionRowHtml({
-          actionType: 'leave', clientName: defCli, date: new Date().toISOString().slice(0, 10), timeSlot: '0900-1200', reason: '',
+          actionType: 'leave', clientName: defCli, date: localTodayIso(), timeSlot: '0900-1200', reason: '',
         }, idx));
         return;
       }
@@ -889,6 +894,8 @@
   }
 
   function init() {
+    const navBtn = document.querySelector('.nav-tab[data-tab="line"]');
+    if (!navBtn || getComputedStyle(navBtn).display === 'none') return;
     bindEvents();
     setTimeout(async () => {
       await refreshState(true);

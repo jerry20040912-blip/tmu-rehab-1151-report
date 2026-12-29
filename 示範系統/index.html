@@ -21,12 +21,19 @@
       </div>
       <div class="topbar-actions"><span style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">🧪 示範沙盒（去識別化假資料）</span><button type="button" class="btn btn-outline" onclick="if(confirm('確定要重置示範假資料嗎？')){window.resetDemoSystem();location.reload();}">🔄 重置示範資料</button>
         <span id="line-status-pill" class="status-pill" style="display:none !important;">偵測 LINE 狀態...</span>
-        <button id="btn-sync-excel" class="btn btn-outline" title="將目前資料同步寫回「每月使用次數〈收費統計表〉_含查詢.xlsx」">
-          📤 同步寫回主 Excel
-        </button>
-        <button id="btn-reimport-excel" class="btn btn-ghost" title="若您直接在 Excel 改過資料，可點此重新匯入">
-          🔄 從 Excel 重讀
-        </button>
+        <span class="topbar-autosave-pill" title="每次點名、修改名單或編輯個案資料都會立即自動存檔">🟢 所有修改已自動存檔</span>
+        <details class="topbar-adv" id="topbar-excel-menu">
+          <summary title="平時不用點，只有在另外開啟 Excel 修改過檔案時才需要進階同步">⚙️ 進階 Excel 同步 ▾</summary>
+          <div class="topbar-adv-menu">
+            <div class="topbar-adv-note">平時系統都會自動存檔。只有在「另外用 Excel 改過總表」或要手動更新總表時才使用：</div>
+            <button id="btn-sync-excel" class="btn btn-outline btn-sm" title="將目前資料同步寫回「每月使用次數〈收費統計表〉_含查詢.xlsx」">
+              📤 將網站資料寫回主 Excel
+            </button>
+            <button id="btn-reimport-excel" class="btn btn-ghost btn-sm" title="若您直接在 Excel 改過資料，可點此重新匯入">
+              🔄 從主 Excel 重新讀入（會先備份）
+            </button>
+          </div>
+        </details>
         <button id="btn-shutdown-server" class="btn btn-ghost" title="安全關閉背景執行中的本機系統引擎">
           ⏻ 關閉系統
         </button>
@@ -44,6 +51,7 @@
       <button class="nav-tab" data-tab="line" style="display:none !important;">💬 LINE 私訊通知 <span id="line-smart-nav-badge" class="nav-badge hidden">0</span></button>
       <button class="nav-tab" data-tab="ocr">📷 紙本表單辨識入檔 <span id="ocr-nav-badge" class="nav-badge hidden">0</span></button>
       <button class="nav-tab" data-tab="clients">👥 個案與主責名單</button>
+      <button class="nav-tab" data-tab="exports">📦 匯出中心</button>
       <button class="nav-tab" data-tab="faq">💡 我猜你會遇到的問題</button>
     </nav>
 
@@ -196,14 +204,6 @@
               <p>放入器材設定／體能測試／實施紀錄表照片，AI 辨識校對後安全寫入個案檔。</p>
             </div>
           </button>
-
-          <button type="button" class="home-tool-card" onclick="window.open('http://localhost:8766/','_blank')">
-            <div class="ht-icon cyan">🏥</div>
-            <div class="ht-body">
-              <div class="ht-head"><strong>社區復健計畫獨立系統</strong><span class="ht-tag">獨立網站 :8766</span></div>
-              <p>多年度計畫管理、新增下次計畫、依附件 1–11 分頁產製官方表單與核銷計費。</p>
-            </div>
-          </button>
         </div>
 
         <!-- Bottom Row: Upcoming Suspensions & One-Click Quick Exports -->
@@ -225,6 +225,7 @@
               <button type="button" class="btn btn-outline btn-sm" id="home-qexp-monthly">📥 匯出本月月結統計 (.xlsx)</button>
               <button type="button" class="btn btn-outline btn-sm" id="home-qexp-weekly">📥 匯出本月每週出席 (.xlsx)</button>
               <button type="button" class="btn btn-outline btn-sm" id="home-qexp-full">📦 匯出完整多月收費表 (.xlsx)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="home-qexp-basic-info">📋 匯出個案服務基本資料(含契約內容) (.xlsx)</button>
               <button type="button" class="btn btn-outline btn-sm" data-go-tab="billing">🧾 前往個人每月使用明細</button>
             </div>
           </div>
@@ -282,8 +283,12 @@
                 <div class="roster-head-actions">
                   <button type="button" id="btn-roster-all-present" class="btn btn-outline btn-xs">全選出席</button>
                   <button type="button" id="btn-roster-all-absent" class="btn btn-ghost btn-xs">全部未到</button>
-                  <button type="button" id="btn-save-current-template" class="btn btn-outline btn-xs" title="把目前清單中的人存為此星期時段的預設排班">💾 存為此場次預設名單</button>
+                  <button type="button" id="btn-save-current-template" class="btn btn-outline btn-xs" title="把目前清單存起來，之後每次切到同星期同時段都會自動帶出">📌 設為以後每週固定班表</button>
                 </div>
+              </div>
+
+              <div class="roster-guide-bar">
+                💡 <strong>快速 3 步驟完成點名：</strong> ① 確認下方人員出席狀態（沒來請改按「未到」或「請假」） → ② 臨時來上課的人從下方「臨時加人」新增 → ③ 按右下角「✅ 送出今日點名」。
               </div>
 
               <div id="roster-list" class="roster-list"></div>
@@ -291,7 +296,7 @@
               <!-- Quick Temporary Add-on (Makeup / Switch / Walk-in) -->
               <div class="addon-box">
                 <div class="addon-head">
-                  <strong>＋ 臨時加人（補課／調課／其他個案）</strong>
+                  <strong>＋ 今天臨時來上課的人（補課／調課／臨時加人）</strong>
                   <div class="addon-default-tag">
                     <span>加入預設狀態：</span>
                     <select id="addon-default-status" class="sel-xs">
@@ -323,7 +328,7 @@
                   <div class="summary-sub">本次合計自費金額：<strong id="staged-total-amount">$0</strong></div>
                 </div>
                 <button type="button" id="btn-submit-batch" class="btn btn-primary btn-submit-big" disabled>
-                  ✅ 確認登錄出席（0 筆）
+                  ✅ 送出今日點名（0 筆）
                 </button>
               </div>
             </div>
@@ -911,7 +916,7 @@
             <div class="action-stack">
               <label class="chk-inline">
                 <input type="checkbox" id="chk-auto-sync-sus" checked />
-                ✅ 列印／匯出／前往 LINE 時自動同步停課日到「每日出席登錄」行事曆
+                ✅ 列印或匯出 Word 時自動把停課日寫入「每日出席登錄」行事曆
               </label>
               <div class="action-row">
                 <button type="button" id="btn-print-notice" class="btn btn-primary btn-lg">🖨️ 立即列印 A4 公告</button>
@@ -1222,8 +1227,8 @@
         <div class="card ocr-top-card">
           <div class="card-header wrap" style="margin-bottom:10px;">
             <div>
-              <h2>📷 全方位 AI 紙本掃描辨識入檔中心（共 8 種表單・支援照片與多頁 PDF）</h2>
-              <p class="muted">包含原有 3 大資料夾自動監看，以及 5 大現場照護與部門行政紙本掃描 Key-in，核對無誤後一鍵寫入個案系統或匯出官方 Excel。</p>
+              <h2>📷 AI 紙本掃描辨識入檔中心（個案表單掃描 ＋ 3 資料夾自動監看）</h2>
+              <p class="muted">包含 3 大資料夾自動監看，以及基本資料、ADL/IADL、特殊事件掃描入檔，核對無誤後一鍵寫入個案系統。</p>
             </div>
             <span id="ocr-key-status" class="badge badge-warn">尚未設定 Gemini API Key</span>
           </div>
@@ -1239,38 +1244,30 @@
           </div>
         </div>
 
+        <!-- Missing API Key Alert (visible whenever no key configured) -->
+        <div id="ocr-nokey-alert" class="ocr-nokey-alert hidden">
+          <div>
+            <strong>⚠️ 尚未設定 Google Gemini 金鑰（AI 辨識目前無法啟動）</strong>
+            <div style="font-size:12px;margin-top:2px;">請先填入免費 Gemini API Key 並儲存，再上傳照片或 PDF 執行辨識。</div>
+          </div>
+          <button type="button" id="btn-ocr-goto-key" class="btn btn-primary btn-sm">🔑 立即前往設定金鑰</button>
+        </div>
+
         <!-- OCR Sub-mode Switcher -->
         <div class="xmas-mode-bar" style="margin-bottom:12px;">
           <div class="pill-group" id="ocr-hub-pills">
-            <button type="button" class="pill active" data-ohub="extended">✨ 全方位掃描中心（5 大表單・圖片／PDF 直接掃）</button>
+            <button type="button" class="pill active" data-ohub="extended">✨ 個案表單掃描（照片／PDF 直接辨識入檔）</button>
             <button type="button" class="pill" data-ohub="folders">📁 既有三資料夾自動監看（器材／體能／實施紀錄）</button>
           </div>
           <span class="muted" style="font-size:12.5px;">💡 提示：支援直接拖曳照片或 PDF、點選上傳，或在畫面上按 Ctrl+V 貼上截圖！</span>
         </div>
 
-        <!-- NEW: 5-Module Extended Universal Paper Scan Center -->
+        <!-- Extended Paper Scan Center (Intake / ADL / Event) -->
         <div id="ocr-hub-extended">
-          <!-- 5 Module Selector Grid -->
-          <div class="ext-mod-grid" id="ext-mod-grid">
+          <div class="ext-mod-grid hidden" id="ext-mod-grid">
             <button type="button" class="ext-mod-card active" data-stype="intake_adl">
               <div class="ext-mod-ico">📋</div>
-              <div><strong>1. 基本資料＋ADL/IADL＋事件</strong><small>寫入個案系統（含巴氏量表分數）</small></div>
-            </button>
-            <button type="button" class="ext-mod-card" data-stype="invoice_voucher">
-              <div class="ext-mod-ico">🧾</div>
-              <div><strong>2. 發票收據 → 應付憑單</strong><small>套版匯出北醫大零用金應付憑單</small></div>
-            </button>
-            <button type="button" class="ext-mod-card" data-stype="ltc_credit">
-              <div class="ext-mod-ico">🎓</div>
-              <div><strong>3. 長照證書 → 120 積分</strong><small>自動分類累計與換照差額提醒</small></div>
-            </button>
-            <button type="button" class="ext-mod-card" data-stype="asset_quote">
-              <div class="ext-mod-ico">📦</div>
-              <div><strong>4. 報價單／標籤 → 財產清冊</strong><small>品項規格金額入帳並匯出清冊</small></div>
-            </button>
-            <button type="button" class="ext-mod-card" data-stype="hr_slip">
-              <div class="ext-mod-ico">🕒</div>
-              <div><strong>5. 員工加班／請假／出勤單</strong><small>月度加班補休與假別時數統計</small></div>
+              <div><strong>基本資料＋ADL/IADL＋事件</strong><small>寫入個案系統（含巴氏量表分數）</small></div>
             </button>
           </div>
 
@@ -1279,7 +1276,7 @@
             <div class="card">
               <div class="card-header" style="margin-bottom:8px;">
                 <div>
-                  <h3 id="ext-cur-title">📋 1. 基本資料＆收案基準 ＋ BI(ADL)/IADL ＋ 特殊事件</h3>
+                  <h3 id="ext-cur-title">📋 基本資料＆收案基準 ＋ BI(ADL)/IADL ＋ 特殊事件紀錄</h3>
                   <p id="ext-cur-desc" class="muted" style="font-size:12.5px;">支援拍照或上傳空白表單手寫稿／多頁 PDF，自動建立或更新個案系統資料。</p>
                 </div>
               </div>
@@ -1293,7 +1290,7 @@
                 <div id="ext-file-preview" class="hidden" style="width:100%;"></div>
               </label>
               <div style="display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap;">
-                <button type="button" id="btn-ext-recognize" class="btn btn-primary" disabled>🤖 開始 AI 智慧辨識</button>
+                <button type="button" id="btn-ext-recognize" class="btn btn-primary" disabled title="請先上傳左方紙本照片或 PDF（若尚未設定 Gemini 金鑰請先按上方設定）">🤖 步驟 1：開始 AI 智慧辨識</button>
                 <button type="button" id="btn-ext-clear" class="btn btn-ghost btn-sm">清空重選</button>
                 <span id="ext-scan-meta" class="muted" style="font-size:12px;margin-left:auto;"></span>
               </div>
@@ -1303,9 +1300,9 @@
               <div class="card-header" style="margin-bottom:8px;">
                 <div>
                   <h3>📝 辨識結果核對與入檔</h3>
-                  <p class="muted" style="font-size:12.5px;">AI 辨識完成後可直接微調任何欄位，確認無誤按「✅ 確認寫入系統」</p>
+                  <p class="muted" style="font-size:12.5px;">完成步驟 1 AI 辨識後可直接微調右側欄位，確認無誤再按「✅ 步驟 2：核對無誤後寫入系統」</p>
                 </div>
-                <button type="button" id="btn-ext-apply" class="btn btn-primary btn-sm" disabled>✅ 確認寫入系統</button>
+                <button type="button" id="btn-ext-apply" class="btn btn-primary btn-sm" disabled title="請先完成左側「步驟 1：開始 AI 智慧辨識」">✅ 步驟 2：核對無誤後寫入系統</button>
               </div>
               <div id="ext-editor-box" class="ext-editor-box">
                 <div class="empty-hint" style="padding:48px 16px;">請先從左側上傳紙本照片或 PDF，並點擊「🤖 開始 AI 智慧辨識」。</div>
@@ -1487,6 +1484,7 @@
                 <option value="">全部主責</option>
               </select>
               <button id="btn-sync-cases-to-att" class="btn btn-outline btn-sm" title="把「個案系統資料」裡的新個案與主責自動同步到出席統計名單">🔄 同步個案系統名單</button>
+              <button id="btn-export-basic-info" class="btn btn-outline btn-sm" title="比照《★個案服務基本資料(含契約內容)》格式匯出 Excel">📊 匯出基本資料 Excel</button>
               <button id="btn-add-client" class="btn btn-primary btn-sm">＋ 新增個案</button>
             </div>
           </div>
@@ -1960,6 +1958,156 @@
         <datalist id="rehab-roster-datalist"></datalist>
       </section>
 
+      <!-- ==================== TAB: EXPORT CENTER (全系統匯出中心) ==================== -->
+      <section id="tab-exports" class="tab-panel">
+        <div class="card">
+          <div class="card-header wrap" style="margin-bottom:10px;">
+            <div>
+              <h2>📦 全系統檔案匯出中心（統一歸檔於《匯出報表》）</h2>
+              <p class="muted">一站匯出全館個案主檔、出席月結、個人收費明細、行政憑證帳冊，並即時檢視與下載所有已產出檔案。</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" id="btn-expc-refresh" class="btn btn-outline btn-sm">🔄 重新整理檔案清單</button>
+              <button type="button" id="btn-expc-open-root" class="btn btn-primary btn-sm">📂 開啟《匯出報表》資料夾</button>
+            </div>
+          </div>
+
+          <div class="expc-toolbar">
+            <div class="field">
+              <label for="expc-month">指定月份（月結／週報／個人明細／出席明細）</label>
+              <select id="expc-month"></select>
+            </div>
+            <div class="field">
+              <label for="expc-source">來源對象（基本資料／個人明細）</label>
+              <select id="expc-source">
+                <option value="all">全館（行愛住民＋外部）</option>
+                <option value="行愛住民">僅行愛住民</option>
+                <option value="外部">僅外部學員</option>
+              </select>
+            </div>
+            <label class="chk-inline" style="margin-top:16px;">
+              <input type="checkbox" id="expc-inc-closed" />
+              基本資料含結案／停服個案
+            </label>
+            <label class="chk-inline" style="margin-top:16px;">
+              <input type="checkbox" id="expc-with-pdf" />
+              月結／週報／明細同步產出 PDF
+            </label>
+          </div>
+        </div>
+
+        <!-- 4 Category Export Grid -->
+        <div class="expc-cat-grid">
+          <div class="card expc-cat-card">
+            <div class="expc-cat-head">
+              <span class="expc-cat-ico teal">📁</span>
+              <div>
+                <h3>一、個案與臨床主檔</h3>
+                <small>基本資料契約、個案總表與主 Excel 同步</small>
+              </div>
+            </div>
+            <div class="expc-btn-list">
+              <button type="button" class="expc-item-btn" data-expc="basic_info">
+                <strong>📋 個案服務基本資料(含契約內容) (.xlsx)</strong>
+                <small>40 欄含性別檢核、民國實歲與複檢日公式</small>
+              </button>
+              <button type="button" class="expc-item-btn" data-expc="all_cases_xlsx">
+                <strong>📊 全館個案系統總表 (.xlsx)</strong>
+                <small>原生 OOXML 匯出個案總表＋體能測試＋ADL/IADL（3 分頁）</small>
+              </button>
+              <button type="button" class="expc-item-btn" data-expc="sync_main_excel">
+                <strong>📤 同步寫回主 Excel（收費統計表）</strong>
+                <small>將網站出席紀錄與名單寫回《每月使用次數〈收費統計表〉》</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="card expc-cat-card">
+            <div class="expc-cat-head">
+              <span class="expc-cat-ico blue">📊</span>
+              <div>
+                <h3>二、出席、月結與收費帳務</h3>
+                <small>套用上方所選月份與來源篩選條件</small>
+              </div>
+            </div>
+            <div class="expc-btn-list">
+              <button type="button" class="expc-item-btn" data-expc="monthly_single">
+                <strong>📅 單月月結統計表 (.xlsx)</strong>
+                <small>依所選月份匯出收費與主責收入彙總</small>
+              </button>
+              <button type="button" class="expc-item-btn" data-expc="monthly_full">
+                <strong>📦 完整多月收費總表 (.xlsx)</strong>
+                <small>匯出全期所有月份之主收費統計總表</small>
+              </button>
+              <button type="button" class="expc-item-btn" data-expc="weekly_matrix">
+                <strong>📆 每週出席統計矩陣 (.xlsx)</strong>
+                <small>所選月份 1–31 日每週人次與主責出席率</small>
+              </button>
+              <button type="button" class="expc-item-btn" data-expc="personal_billing">
+                <strong>🧾 個人每月使用明細 (.xlsx)</strong>
+                <small>依所選月份與來源產出個人 A4 收費明細</small>
+              </button>
+              <button type="button" class="expc-item-btn" data-expc="attendance_detail">
+                <strong>📝 出席明細查詢表 (.xlsx)</strong>
+                <small>匯出所選月份出席明細（含 A2:I2 摘要合併列）</small>
+              </button>
+              <button type="button" class="expc-item-btn" data-expc="stats_csv">
+                <strong>📄 收費彙總明細 (.csv)</strong>
+                <small>依目前統計篩選匯出純文字 CSV 總表</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="card expc-cat-card">
+            <div class="expc-cat-head">
+              <span class="expc-cat-ico rose">🖨️</span>
+              <div>
+                <h3>三、公告文件與個案成長成果</h3>
+                <small>Word 公告單與個別進步圖卡／短片匯出</small>
+              </div>
+            </div>
+            <div class="expc-btn-list">
+              <button type="button" class="expc-item-btn is-nav" data-expc="go_notice">
+                <strong>🖨️ 前往製作停課／假日公告 (.docx) →</strong>
+                <small>切換至停課公告印製頁，選定日期後產出 A4 公告或 Word</small>
+              </button>
+              <button type="button" class="expc-item-btn is-nav" data-expc="go_cases_progress">
+                <strong>🎬 前往個案系統匯出進步圖卡／對比短片 →</strong>
+                <small>切換至個案系統選定個案，即可輸出 PNG 圖卡或 HD 短片</small>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exported Files Browser -->
+        <div class="card">
+          <div class="card-header wrap" style="margin-bottom:10px;">
+            <div>
+              <h3>📂 本機《匯出報表》已產出檔案總覽</h3>
+              <p class="muted" id="expc-root-path">掃描本機匯出目錄中...</p>
+            </div>
+            <div class="table-filters">
+              <input type="text" id="expc-file-search" placeholder="搜尋檔名或分類..." />
+            </div>
+          </div>
+          <div class="pill-group" id="expc-cat-pills" style="margin-bottom:10px;"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>分類資料夾</th>
+                  <th>檔案名稱</th>
+                  <th class="num">檔案大小</th>
+                  <th>最後修改時間</th>
+                  <th class="center">操作</th>
+                </tr>
+              </thead>
+              <tbody id="expc-files-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== TAB FAQ: 我猜你會遇到的問題 ==================== -->
       <section id="tab-faq" class="tab-panel"></section>
     </main>
@@ -2055,7 +2203,6 @@
           <label>個別計費模式</label>
           <select id="cli-form-feemode">
             <option value="">依系統計費模式（預設）</option>
-            <option value="rehab_free">社區復健計畫補助（計畫上限內套用補助自付額）</option>
             <option value="fixed">個人固定單價（自訂金額）</option>
             <option value="free">公費／免費（$0）</option>
           </select>
@@ -2442,20 +2589,6 @@
           </div>
         </div>
 
-        <!-- Community Rehab Plan Subsidy Integration -->
-        <div class="rehab-rule-banner" style="margin-top:14px;">
-          <label class="chk-inline" style="font-weight:700;font-size:13.5px;">
-            <input type="checkbox" id="abm-rehab-sub-en" />
-            🏥 啟用「社區復健計畫核定個案補助連動」（計畫核定個案於計畫期間內自動套用補助自付額）
-          </label>
-          <div class="rehab-form-grid" style="margin-top:10px;">
-            <div class="form-row"><label>補助上限次數（次）</label><input type="number" id="abm-rehab-lim" min="0" max="100" value="12" /></div>
-            <div class="form-row"><label>補助期間個案自付額（0＝全免）</label><input type="number" id="abm-rehab-fee" min="0" step="100" value="0" /></div>
-            <div class="form-row"><label>補助起始日</label><input type="date" id="abm-rehab-start" /></div>
-            <div class="form-row"><label>補助截止日</label><input type="date" id="abm-rehab-end" /></div>
-          </div>
-        </div>
-
         <div class="rehab-sim-box" id="abm-preview" style="margin-top:12px;"></div>
       </div>
       <div class="modal-footer">
@@ -2467,8 +2600,9 @@
   </div>
 
   <!-- Modal: Christmas Private Cloud Web App 2-Minute Deployment Wizard -->
-  <div id="modal-xmas-deploy" class="modal-backdrop hidden">
-    <div class="modal" style="max-width:740px;">
+  <div id="modal-xmas-deploy" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box modal-lg" style="width:min(740px,94vw);">
       <div class="modal-header">
         <h3>🎄 2 分鐘免費部署「僅限本人可見」Google 雲端聖誕網頁精靈</h3>
         <button type="button" class="btn btn-ghost btn-sm" data-close="modal-xmas-deploy">✕</button>
@@ -2511,13 +2645,14 @@
   </div>
 
   <!-- Modal: Client Service Status (暫時停止服務 / 停止服務 / 結案) -->
-  <div id="modal-client-status" class="modal-backdrop hidden">
-    <div class="modal" style="max-width:560px;">
+  <div id="modal-client-status" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box" style="width:min(620px,94vw);max-height:92vh;display:flex;flex-direction:column;">
       <div class="modal-header">
         <h3 id="cs-modal-title">📁 設定個案服務狀態（暫停／停服／結案）</h3>
-        <button type="button" class="btn btn-ghost btn-sm" data-close="modal-client-status">✕</button>
+        <button type="button" class="modal-close" data-close="modal-client-status">✕</button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" style="overflow-y:auto;">
         <input type="hidden" id="cs-cli-id" />
         <p class="muted" style="margin:0 0 10px;">個案：<strong id="cs-cli-name" style="color:var(--text);"></strong></p>
 
@@ -2561,7 +2696,7 @@
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 150px;gap:10px;margin-bottom:8px;">
-          <div class="form-row"><label>主要原因 *</label><input type="text" id="cs-reason" placeholder="點選上方常用原因或自行輸入..." /></div>
+          <div class="form-row"><label>主要原因（選填）</label><input type="text" id="cs-reason" placeholder="可不填，或點選上方常用原因／自行輸入..." /></div>
           <div class="form-row"><label>生效日期</label><input type="date" id="cs-date" /></div>
         </div>
         <div class="form-row">
@@ -2582,6 +2717,9 @@
     </div>
   </div>
 
+  <!-- Export Center Hover Preview Popover -->
+  <div id="expc-hover-preview" class="expc-hover-preview hidden" aria-hidden="true"></div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden"></div>
 
@@ -2593,13 +2731,17 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261217a"></script>
-  <script src="./line_smart.js?v=20261216i"></script>
-  <script src="./ocr.js?v=20261224b"></script>
-  <script src="./ocr_extended.js?v=20261216i"></script>
-  <script src="./rehab.js?v=20261216i"></script>
-  <script src="./subhub.js?v=20261216i"></script>
-  <script src="./case-wizard.js?v=20261222b"></script>
-  <script src="./case-faq.js?v=20261222a"></script>
+  <script src="./portal/core.js?v=20261229a"></script>
+  <script src="./portal/checkin.js?v=20261229a"></script>
+  <script src="./portal/stats_billing.js?v=20261229a"></script>
+  <script src="./portal/notice_line.js?v=20261229a"></script>
+  <script src="./portal/clients_modals.js?v=20261229a"></script>
+  <script src="./portal/home_main.js?v=20261229a"></script>
+  <script src="./line_smart.js?v=20261229a"></script>
+  <script src="./ocr.js?v=20261229a"></script>
+  <script src="./ocr_extended.js?v=20261229a"></script>
+  <script src="./subhub.js?v=20261229a"></script>
+  <script src="./case-wizard.js?v=20261229a"></script>
+  <script src="./case-faq.js?v=20261229a"></script>
 </body>
 </html>

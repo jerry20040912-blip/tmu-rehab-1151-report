@@ -70,7 +70,14 @@
     return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   };
   function parseRoc(s) {
-    const m = /^\s*(\d{1,3})[.\/\-](\d{1,2})[.\/\-](\d{1,2})\s*$/.exec(s || '');
+    const str = (s || '').trim();
+    let m = /^(\d{4})[.\/\-](\d{1,2})[.\/\-](\d{1,2})$/.exec(str);
+    if (m) {
+      const y = +m[1], mo = +m[2], d = +m[3], dt = new Date(y, mo - 1, d);
+      if (y >= 1900 && dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d) return dt;
+      return null;
+    }
+    m = /^(\d{1,3})[.\/\-](\d{1,2})[.\/\-](\d{1,2})$/.exec(str);
     if (!m) return null;
     const y = +m[1] + 1911, mo = +m[2], d = +m[3], dt = new Date(y, mo - 1, d);
     if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
@@ -673,7 +680,6 @@
               <label>個別計費模式</label>
               <select data-bind="feeMode" id="cwz-feemode-sel">
                 <option value="" ${draft.feeMode === '' ? 'selected' : ''}>依系統計費模式（預設）</option>
-                <option value="rehab_free" ${draft.feeMode === 'rehab_free' ? 'selected' : ''}>社區復健計畫補助（計畫上限內套用自付額）</option>
                 <option value="fixed" ${draft.feeMode === 'fixed' ? 'selected' : ''}>個人固定單價（自訂金額）</option>
                 <option value="free" ${draft.feeMode === 'free' ? 'selected' : ''}>公費／免費（$0）</option>
               </select>
