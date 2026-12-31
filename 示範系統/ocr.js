@@ -106,26 +106,30 @@
       const res = await api('/api/ocr/config');
       ocr.hasKey = !!res.hasKey;
       const sel = $('#ocr-model-sel');
-      const rawM = res.model && res.model !== 'gemini-2.5-flash' ? res.model : 'gemini-3.5-flash-lite';
+      const rawM = res.model && res.model !== 'gemini-2.5-flash' ? res.model : 'ollama:qwen2.5vl:7b';
       const hasOpt = sel ? Array.from(sel.options).some((o) => o.value === rawM) : false;
-      ocr.model = hasOpt ? rawM : 'gemini-3.5-flash-lite';
+      ocr.model = hasOpt ? rawM : 'ollama:qwen2.5vl:7b';
       if (sel) sel.value = ocr.model;
-      updateKeyBadge(res.hasKey, res.maskedKey);
+      updateKeyBadge(res.hasKey, res.maskedKey, ocr.model);
     } catch {}
   }
 
-  function updateKeyBadge(hasKey, masked) {
-    window.__ocrHasKey = !!hasKey;
+  function updateKeyBadge(hasKey, masked, modelStr = '') {
+    const isOl = String(modelStr || ocr.model || '').startsWith('ollama:');
+    window.__ocrHasKey = isOl || !!hasKey;
     const b = $('#ocr-key-status');
-    if (hasKey) {
+    if (isOl) {
       b.className = 'badge badge-sent';
-      b.textContent = `🟢 已設定 Gemini 金鑰（${masked || 'OK'}）`;
+      b.textContent = '🔒 本機離線 AI（Ollama 無限張數・零個資外洩）';
+    } else if (hasKey) {
+      b.className = 'badge badge-sent';
+      b.textContent = `🟢 雲端 Gemini 金鑰就緒（${masked || 'OK'}）`;
     } else {
       b.className = 'badge badge-warn';
       b.textContent = '⚠️ 尚未設定 Gemini API Key';
     }
     const alertEl = $('#ocr-nokey-alert');
-    if (alertEl) alertEl.classList.toggle('hidden', !!hasKey);
+    if (alertEl) alertEl.classList.toggle('hidden', isOl || !!hasKey);
   }
 
   async function scanFolders(autoRecognizeNew = false) {
@@ -258,7 +262,7 @@
 
     // Photo viewer
     const img = $('#ocr-preview-img');
-    img.src = `/api/ocr/image?key=${encodeURIComponent(f.key)}&t=${f.size}`;
+    img.src = f.previewDataUrl ? f.previewDataUrl : `/api/ocr/image?key=${encodeURIComponent(f.key)}&t=${f.size}`;
     img.style.transform = `rotate(${ocr.rotDeg}deg)`;
     $('#ocr-photo-pane').classList.toggle('zoomed', ocr.zoomed);
     $('#btn-img-zoom').textContent = ocr.zoomed ? '🔍 還原' : '🔍 放大';
@@ -568,8 +572,21 @@
         ocr.hasKey = !!res.hasKey;
         ocr.model = res.model;
         $('#ocr-api-key').value = '';
-        updateKeyBadge(res.hasKey, res.maskedKey);
-        toast('✅ 已儲存 Gemini 設定！');
+        updateKeyBadge(res.hasKey, res.maskedKey, res.model);
+        toast(String(res.model || '').startsWith('ollama:') ? '✅ 已切換為「本機免費離線 AI（Ollama）」！' : '✅ 已儲存雲端 Gemini 設定！');
+      } catch (err) { toast(err.message, 'error'); }
+    });
+
+    $('#ocr-model-sel')?.addEventListener('change', async (e) => {
+      const model = e.target.value;
+      try {
+        const res = await api('/api/ocr/config', 'PUT', { model });
+        ocr.hasKey = !!res.hasKey;
+        ocr.model = res.model;
+        updateKeyBadge(res.hasKey, res.maskedKey, res.model);
+        toast(String(res.model || '').startsWith('ollama:')
+          ? '🔒 已切換為「本機免費離線 AI（Ollama）」— 無限張數・零個資外洩！'
+          : `☁️ 已切換為雲端模型：${res.model}`);
       } catch (err) { toast(err.message, 'error'); }
     });
 

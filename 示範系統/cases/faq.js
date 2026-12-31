@@ -88,7 +88,7 @@
       html: `<ul>
         <li><b>三資料夾自動改檔名與監看</b>：把照片或 PDF 放進 <code>桌面\\【個案系統】</code> 底下的 <code>體能測試表\\</code>、<code>器材設定表\\</code> 或 <code>賦能活動實施紀錄表\\</code>，系統會自動改名為標準格式並於「📷 紙本表單辨識入檔中心 → 三資料夾自動監看」採左圖右表核對，完成後原圖自動收進「<code>已入檔\\</code>」。</li>
         <li><b>個案表單掃描（步驟 1 → 步驟 2）</b>：若有設定免費 Gemini 金鑰，也可上傳初評／ADL／IADL／事件照片後按「步驟 1：開始 AI 智慧辨識」→「步驟 2：核對無誤後寫入系統」。</li>
-        <li><b>🛑 雲端 AI 隱私紅線</b>：有拍到<b>長輩真實姓名、身分證字號、地址電話、病歷</b>的照片，若未經醫院資安審查與個案／家屬書面同意，請務必改以手動建檔或先遮蔽敏感個資！</li>
+        <li><b>🛑 雲端 AI 隱私紅線</b>：體能測試表、器材設定表、賦能活動實施紀錄表<b>可以保留長輩姓名</b>方便配對歸檔；但含有<b>身分證字號、聯絡電話、住家地址或詳細病歷</b>的敏感資料，若未經醫院資安審查與個案／家屬書面同意，請務必先遮蔽再掃，或改採左圖右表手動建檔！</li>
       </ul>`
     },
     {
@@ -188,5 +188,12 @@
   document.getElementById('faqSearch')?.addEventListener('input', renderFaqList);
   document.getElementById('pane')?.addEventListener('click', (e) => {
     if (e.target.closest('#btnWelcomeFaq')) openGuessFaqModal();
+    if (e.target.closest('#btnWelcomeManual')) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'open-manual' }, '*');
+      } else {
+        window.open('./manual.html', '_blank', 'noopener');
+      }
+    }
   });
 })();

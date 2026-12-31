@@ -547,7 +547,7 @@
     e.target.value = '';
     if (!file) return;
     if (!ctxInfo.isServer) {
-      alert('AI 表單辨識需在「幸福學苑整合系統（http://localhost:8765）」伺服器模式下使用。');
+      alert('AI 表單辨識需在「自立賦能健康館整合系統（http://localhost:8765）」伺服器模式下使用。');
       return;
     }
     draft.aiBusy = true;

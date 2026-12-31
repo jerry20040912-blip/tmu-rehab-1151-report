@@ -151,7 +151,7 @@ function renderPane(stay){
       :'<p class="note" style="margin:0;font-size:14px">目前留底區沒有已刪除的個案。</p>'}
       <p class="note">所有刪除的個案都會完整留底於「${TRASH}」資料夾，不會永久遺失；隨時可點「↩️ 還原」移回服務名單。</p>
     </section></div>`;
-    else p.innerHTML=`<div class="welcome"><h2>請從左側選擇個案</h2>${paneMsg?`<p style="color:var(--accent)">${esc(paneMsg)}</p>`:''}<p>或按「＋ 新增個案」啟動 6 步驟精靈一次建好資料。輸入的內容會自動儲存，點選「🌟 體能進步成果」頁籤即可檢視趨勢圖、雙影片對比並匯出成果圖卡與短片。</p><div style="margin-top:12px;"><button type="button" class="btn warm" id="btnWelcomeFaq">💡 第一次用嗎？點我看「我猜你會遇到的問題」</button></div></div>`;
+    else p.innerHTML=`<div class="welcome"><h2>請從左側選擇個案</h2>${paneMsg?`<p style="color:var(--accent)">${esc(paneMsg)}</p>`:''}<p>或按「＋ 新增個案」啟動 6 步驟精靈一次建好資料。輸入的內容會自動儲存，點選「🌟 體能進步成果」頁籤即可檢視趨勢圖、雙影片對比並匯出成果圖卡與短片。</p><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"><button type="button" class="btn primary" id="btnWelcomeManual">📖 直接看圖文操作手冊</button><button type="button" class="btn warm" id="btnWelcomeFaq">💡 第一次用嗎？點我看「我猜你會遇到的問題」</button></div></div>`;
     return;
   }
   paneMsg='';trashView=null;mergeView=null;
@@ -1906,7 +1906,31 @@ async function useServerMode(silent=false){
   if(!silent)toast(`已自動載入 ${cases.length} 位個案資料`);
 }
 
-function openCaseByName(name,targetTab){
+function highlightCaseRow(field){
+  if(!field)return;
+  const pane=$('#pane');if(!pane)return;
+  let target=null;
+  if(field==='water') target=pane.querySelector('input[data-k$=".water"]')?.closest('tr');
+  else if(field==='walk') target=(pane.querySelector('input[data-k$=".total"]')||pane.querySelector('input[data-k$=".pw1m"]'))?.closest('tr');
+  else if(field==='bp') target=pane.querySelector('input[data-k$=".bp1"]')?.closest('tr');
+  else if(field==='machine') target=pane.querySelector('input[data-k$=".m_chest_a"]')?.closest('tr');
+  if(!target){
+    const labelMap={water:'水分',walk:'步行',bp:'血壓',machine:'胸部推舉'};
+    const kw=labelMap[field]||'';
+    if(kw){
+      const th=[...pane.querySelectorAll('th')].find(el=>(el.textContent||'').includes(kw));
+      if(th)target=th.closest('tr');
+    }
+  }
+  if(!target)return;
+  try{target.scrollIntoView({behavior:'smooth',block:'center'});}catch{}
+  const prevBg=target.style.backgroundColor;
+  const prevOut=target.style.outline;
+  target.style.backgroundColor='#FEF3C7';
+  target.style.outline='2px solid #D97706';
+  setTimeout(()=>{target.style.backgroundColor=prevBg;target.style.outline=prevOut;},2600);
+}
+function openCaseByName(name,targetTab,opts){
   const nm=String(name||'').trim();
   if(!nm)return;
   let found=cases.find(c=>(c.name||'').trim()===nm)||cases.find(c=>(c.name||'').includes(nm));
@@ -1918,10 +1942,20 @@ function openCaseByName(name,targetTab){
     return;
   }
   flush();cur=found;
+  if(found.archived&&$('#showArch')&&!$('#showArch').checked){$('#showArch').checked=true;}
   if(targetTab&&TABS.some(t=>t.id===targetTab))tab=targetTab;
+  if(opts&&opts.recMonth&&/^\d{4}-\d{2}$/.test(opts.recMonth)){
+    recMonth=opts.recMonth;
+  }else if(tab==='record'&&Array.isArray(found.visits)&&found.visits.length){
+    const latestDt=found.visits.map(v=>v&&v.date).filter(d=>/^\d{4}-\d{2}/.test(d||'')).sort().pop();
+    if(latestDt)recMonth=latestDt.slice(0,7);
+  }
   renderAll();
   const activeBtn=$('#caseList .case.on');
   if(activeBtn)activeBtn.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(opts&&opts.highlightField){
+    setTimeout(()=>highlightCaseRow(opts.highlightField),90);
+  }
 }
 
 $('#btnViewAtt')?.addEventListener('click',()=>{
@@ -1939,8 +1973,8 @@ window.addEventListener('message',async ev=>{
   const msg=ev.data;
   if(!msg||typeof msg!=='object')return;
   if(msg.type==='open-case'){
-    if(Store.mode==='none'&&IS_SERVER_HOST){try{await useServerMode(true);}catch(e){}}
-    openCaseByName(msg.name,msg.tab);
+    if((Store.mode==='none'||cases.length===0)&&IS_SERVER_HOST){try{await useServerMode(true);}catch(e){}}
+    openCaseByName(msg.name,msg.tab,{recMonth:msg.recMonth,highlightField:msg.highlightField});
   }else if(msg.type==='reload-cases'){
     if(Store.mode==='server'){
       try{

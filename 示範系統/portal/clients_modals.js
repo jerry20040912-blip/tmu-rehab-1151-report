@@ -96,7 +96,14 @@ function renderClients() {
   } else {
     tbody.innerHTML = list.map((c) => {
       const cnt = state.cumTotalByName.get(c.name) || 0;
-      const nextFee = feeForCount(cnt + 1);
+      const curYmNow = todayIso().replace(/-/g, '').slice(0, 6);
+      const mStNow = getClientMonthStats(c.name, curYmNow);
+      const nextFee = feeForCount(cnt + 1, c, null, {
+        monthIndex: mStNow.count + 1,
+        monthBilledSoFar: mStNow.billed,
+        timeSlot: '0900-1200',
+        isoDate: todayIso(),
+      });
       const badgeCls = c.source === '行愛住民' ? 'badge-res' : 'badge-ext';
       const bedCell = c.source === '行愛住民'
         ? (c.bed ? `<strong>${esc(c.bed)}</strong>` : '<span class="badge badge-warn">⚠️ 請補填床號</span>')
@@ -245,7 +252,11 @@ function switchMainTab(tabId) {
   $$('.nav-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
   $$('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tabId}`));
   state.activeTab = tabId;
-  document.body.classList.toggle('cases-mode', tabId === 'cases');
+  document.body.classList.toggle('cases-mode', tabId === 'cases' || tabId === 'manual');
+  if (tabId === 'manual') {
+    const mf = $('#manual-frame');
+    if (mf && !mf.getAttribute('src')) mf.src = mf.dataset.src || './manual.html';
+  }
   if (typeof window.subhubShowHub === 'function') window.subhubShowHub(tabId);
   if (tabId === 'rehab' && window.RehabApp) window.RehabApp.refresh();
   if (tabId === 'exports') loadExportCenter();

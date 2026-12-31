@@ -203,6 +203,11 @@
 .gfaq-hero{background:linear-gradient(135deg,#0f766e 0%,#115e59 100%);color:#fff;border-radius:14px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 4px 16px rgba(15,118,110,.16)}
 .gfaq-hero h2{margin:0 0 4px;font-size:21px;font-weight:800}
 .gfaq-hero p{margin:0;font-size:13.5px;opacity:.92}
+.gfaq-hero-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gfaq-manual-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0f766e;border:1px solid rgba(255,255,255,.85);border-radius:9px;padding:9px 15px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(15,23,42,.12);transition:.15s}
+.gfaq-manual-btn:hover{background:#f0fdfa;color:#115e59;transform:translateY(-1px)}
+.gfaq-manual-sub{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:9px;padding:9px 12px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;transition:.15s}
+.gfaq-manual-sub:hover{background:rgba(255,255,255,.26)}
 .gfaq-toolbar{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .gfaq-search{width:100%;padding:9px 14px;border:1px solid #cbd5e1;border-radius:9px;font-size:14.5px;font-family:inherit;background:#f8fafc}
 .gfaq-search:focus{outline:none;border-color:#0f766e;background:#fff;box-shadow:0 0 0 3px rgba(15,118,110,.14)}
@@ -264,6 +269,10 @@
             <h2>💡 我猜你會遇到的問題（白話操作指南 ＆ 自救小幫手）</h2>
             <p>不用翻厚厚的說明書！直接點想看的狀況，或輸入關鍵字馬上找解法（內含最新系統列檢查、LINE 傳圖卡、與一鍵複製指令）。</p>
           </div>
+          <div class="gfaq-hero-btns">
+            <button type="button" id="gfaq-open-manual-tab" class="gfaq-manual-btn">📖 直接看圖文操作手冊</button>
+            <a href="./manual.html" target="_blank" rel="noopener" class="gfaq-manual-sub" title="另開瀏覽器新分頁，方便雙螢幕對照操作">↗ 新分頁</a>
+          </div>
         </div>
         <div class="gfaq-toolbar">
           <input type="search" id="gfaq-search" class="gfaq-search" placeholder="🔍 搜尋關鍵字（例：資料夾、請假、結案、LINE、圖卡、斷線、Excel、影片...）" autocomplete="off" />
@@ -283,6 +292,9 @@
     renderItems();
 
     document.getElementById('gfaq-search')?.addEventListener('input', renderItems);
+    document.getElementById('gfaq-open-manual-tab')?.addEventListener('click', () => {
+      document.querySelector('.nav-tab[data-tab="manual"]')?.click();
+    });
     document.getElementById('gfaq-cats')?.addEventListener('click', (e) => {
       const p = e.target.closest('[data-gfaq-cat]');
       if (!p) return;

@@ -289,7 +289,15 @@ function renderSlotRoster() {
         const add = (tempExtra.get(item.name) || 0) + 1;
         tempExtra.set(item.name, add);
         nextCnt = base + add;
-        fee = feeForCount(nextCnt);
+        const entryDateVal = ($('#entry-date')?.value || todayIso());
+        const entryYm = entryDateVal.replace(/-/g, '').slice(0, 6);
+        const mSt = getClientMonthStats(item.name, entryYm);
+        fee = feeForCount(nextCnt, cl, null, {
+          monthIndex: mSt.count + add,
+          monthBilledSoFar: mSt.billed,
+          timeSlot: ($('#entry-slot-custom')?.value || '0900-1200'),
+          isoDate: entryDateVal,
+        });
       }
       const badgeCls = cl.source === '行愛住民' ? 'badge-res' : 'badge-ext';
       const rowCls = [
@@ -346,7 +354,16 @@ function renderSlotRoster() {
     const base = state.cumTotalByName.get(it.name) || 0;
     const add = (tempSum.get(it.name) || 0) + 1;
     tempSum.set(it.name, add);
-    totalAmt += feeForCount(base + add);
+    const cl2 = state.clientMap.get(it.name) || null;
+    const entryDateVal2 = ($('#entry-date')?.value || todayIso());
+    const entryYm2 = entryDateVal2.replace(/-/g, '').slice(0, 6);
+    const mSt2 = getClientMonthStats(it.name, entryYm2);
+    totalAmt += feeForCount(base + add, cl2, null, {
+      monthIndex: mSt2.count + add,
+      monthBilledSoFar: mSt2.billed,
+      timeSlot: ($('#entry-slot-custom')?.value || '0900-1200'),
+      isoDate: entryDateVal2,
+    });
   });
 
   const breakdown = [];

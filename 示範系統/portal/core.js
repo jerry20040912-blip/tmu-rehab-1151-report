@@ -113,6 +113,8 @@ function getDefaultBillingRule() {
     ],
     flatFee: 2500,
     sourceFees: { '行愛住民': 2200, '外部': 2500 },
+    customText: '',
+    customPlan: null,
     rehabSubsidyEnabled: false,
     rehabSubsidyLimit: 12,
     rehabSubsidyFee: 0,
@@ -133,13 +135,145 @@ function getBillingRule() {
   };
 }
 
-function feeForCount(cnt, cl = null, ruleOverride = null) {
+function parseSlotDurationHours(slot, fallbackHours = 3) {
+  const s = String(slot || '').trim();
+  const m = s.match(/(\d{1,2}):?(\d{2})\s*[-~～至到]\s*(\d{1,2}):?(\d{2})/);
+  if (m) {
+    const mins = (Number(m[3]) * 60 + Number(m[4])) - (Number(m[1]) * 60 + Number(m[2]));
+    if (mins > 0 && mins <= 1440) return Math.round((mins / 60) * 100) / 100;
+  }
+  return fallbackHours;
+}
+
+function getSlotPeriod(slot) {
+  const s = String(slot || '').trim();
+  const m = s.match(/^(\d{1,2})/);
+  if (m) return Number(m[1]) < 12 ? 'am' : 'pm';
+  if (/上午|早/.test(s)) return 'am';
+  if (/下午|午|晚/.test(s)) return 'pm';
+  return 'am';
+}
+
+function computeCustomPlanFee(plan, ctx = {}) {
+  if (!plan || !Array.isArray(plan.groups) || !plan.groups.length) return 0;
+  const src = String(ctx.source || '');
+  const cumCnt = Math.max(1, Number(ctx.cumCount || 1));
+  const monthIdx = Math.max(1, Number(ctx.monthIndex || 1));
+  const monthBilledSoFar = Math.max(0, Number(ctx.monthBilledSoFar || 0));
+  const timeSlot = String(ctx.timeSlot || '0900-1200');
+  const isoDate = String(ctx.isoDate || '');
+  const slotPeriod = getSlotPeriod(timeSlot);
+  let dow = -1;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
+    const parts = isoDate.split('-').map(Number);
+    dow = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+  }
+
+  let matchedGroup = null;
+  for (const g of plan.groups) {
+    if (!g) continue;
+    const m = g.match || {};
+    const mSrc = String(m.source || 'all').trim();
+    if (mSrc && mSrc !== 'all') {
+      if (mSrc === '行愛' || mSrc === '行愛住民') {
+        if (src !== '行愛住民' && src !== '行愛') continue;
+      } else if (mSrc === '外部' || mSrc === '外部學員') {
+        if (src !== '外部') continue;
+      } else if (src !== mSrc) continue;
+    }
+    const mSlot = String(m.slot || 'all').trim().toLowerCase();
+    if (mSlot && mSlot !== 'all' && mSlot !== slotPeriod) continue;
+    const mWk = String(m.weekday || 'all').trim().toLowerCase();
+    if (mWk === 'weekend' && dow >= 1 && dow <= 5) continue;
+    if (mWk === 'weekday' && (dow === 0 || dow === 6)) continue;
+    matchedGroup = g;
+    break;
+  }
+  if (!matchedGroup) matchedGroup = plan.groups[0];
+  if (!matchedGroup) return 0;
+
+  const gType = String(matchedGroup.type || 'per_visit').trim().toLowerCase();
+  const activeCnt = matchedGroup.countScope === 'month' ? monthIdx : cumCnt;
+  const firstFree = Number(matchedGroup.firstFreeCount || 0);
+  const discountPct = Number(matchedGroup.discountPct || 100);
+  const monthlyCap = Number(matchedGroup.monthlyCap || 0);
+
+  if (gType === 'free') return 0;
+  if (firstFree > 0 && activeCnt <= firstFree) return 0;
+
+  let rawFee = 0;
+  if (gType === 'monthly_flat') {
+    const mFee = Number(matchedGroup.monthlyFee || 0);
+    const incV = Number(matchedGroup.includedVisits || 0);
+    const extV = Number(matchedGroup.extraVisitFee || 0);
+    if (monthIdx === 1) rawFee = mFee;
+    else if (incV > 0 && monthIdx > incV) rawFee = extV;
+    else rawFee = 0;
+  } else if (gType === 'package') {
+    const pSize = Math.max(1, Number(matchedGroup.packageSize || 10));
+    const pFee = Number(matchedGroup.packageFee || 0);
+    if (matchedGroup.packageSpread) {
+      rawFee = Math.round(pFee / pSize);
+    } else {
+      const effIdx = Math.max(1, activeCnt - firstFree);
+      rawFee = ((effIdx - 1) % pSize === 0) ? pFee : 0;
+    }
+  } else if (gType === 'hourly') {
+    const hRate = Number(matchedGroup.hourlyRate || 0);
+    const defH = Number(matchedGroup.defaultHours || 3) || 3;
+    const hrs = parseSlotDurationHours(timeSlot, defH);
+    rawFee = Math.round(hrs * hRate);
+  } else {
+    let foundTier = null;
+    for (const t of (matchedGroup.tiers || [])) {
+      if (!t) continue;
+      if (activeCnt >= Number(t.from) && activeCnt <= Number(t.to)) { foundTier = Number(t.fee); break; }
+    }
+    if (foundTier !== null) rawFee = foundTier;
+    else if (matchedGroup.slotFees && Number(matchedGroup.slotFees[slotPeriod]) > 0) rawFee = Number(matchedGroup.slotFees[slotPeriod]);
+    else rawFee = Number(matchedGroup.defaultFee || 0);
+  }
+
+  if (discountPct > 0 && discountPct !== 100 && rawFee > 0) {
+    rawFee = Math.round(rawFee * (discountPct / 100));
+  }
+  rawFee = Math.max(0, rawFee);
+  if (monthlyCap > 0 && rawFee > 0) {
+    const remain = Math.max(0, monthlyCap - monthBilledSoFar);
+    if (rawFee > remain) rawFee = remain;
+  }
+  return Math.round(rawFee);
+}
+
+function getClientMonthStats(name, ym) {
+  let count = 0;
+  let billed = 0;
+  (state.enriched || []).forEach((r) => {
+    if (r.name === name && r.yearMonth === ym) {
+      count += 1;
+      billed += Number(r.fee || 0);
+    }
+  });
+  return { count, billed };
+}
+
+function feeForCount(cnt, cl = null, ruleOverride = null, ctx = null) {
   const rule = ruleOverride || getBillingRule();
   if (cl) {
     if (cl.feeMode === 'free') return 0;
     if (cl.feeMode === 'fixed' && cl.customFee !== undefined && cl.customFee !== null && String(cl.customFee) !== '') {
       return Math.max(0, Number(cl.customFee) || 0);
     }
+  }
+  if (rule.mode === 'custom_text' && rule.customPlan) {
+    return computeCustomPlanFee(rule.customPlan, {
+      source: (cl && cl.source) || (ctx && ctx.source) || '',
+      cumCount: cnt,
+      monthIndex: (ctx && ctx.monthIndex) || 1,
+      monthBilledSoFar: (ctx && ctx.monthBilledSoFar) || 0,
+      timeSlot: (ctx && ctx.timeSlot) || '0900-1200',
+      isoDate: (ctx && ctx.isoDate) || '',
+    });
   }
   if (rule.mode === 'flat') return Math.max(0, Number(rule.flatFee ?? 2500));
   if (rule.mode === 'by_source') {
@@ -160,7 +294,10 @@ function renderBillingRuleBadges() {
   if (!el) return;
   const rule = getBillingRule();
   let html = '';
-  if (rule.mode === 'flat') {
+  if (rule.mode === 'custom_text' && rule.customPlan) {
+    const sum = rule.customPlan.summary || rule.customText || '自訂文字敘述計費';
+    html = `<span class="badge badge-ext" title="${esc(rule.customText || sum)}">✍️ 自訂規則：${esc(sum)}</span>`;
+  } else if (rule.mode === 'flat') {
     html = `<span class="badge badge-ext">統一單價：$${fmtNum(rule.flatFee)}／次</span>`;
   } else if (rule.mode === 'by_source') {
     html = `<span class="badge badge-res">行愛住民：$${fmtNum(rule.sourceFees['行愛住民'])}／次</span>` +
@@ -237,12 +374,18 @@ function recompute() {
   });
 
   const cum = new Map();
+  const monthIdxMap = new Map();
+  const monthBilledMap = new Map();
   const rehabUsed = new Map();
   const rule = getBillingRule();
   state.enriched = sorted.map((r) => {
     const prev = cum.get(r.name) || 0;
     const cnt = prev + 1;
     cum.set(r.name, cnt);
+    const ymKey = `${r.name}|${r.yearMonth}`;
+    const mIdx = (monthIdxMap.get(ymKey) || 0) + 1;
+    monthIdxMap.set(ymKey, mIdx);
+    const mBilled = monthBilledMap.get(ymKey) || 0;
     const cl = state.clientMap.get(r.name);
     const isoDate = `${String(r.year).padStart(4, '0')}-${String(r.month).padStart(2, '0')}-${String(r.day).padStart(2, '0')}`;
     let fee = null;
@@ -263,7 +406,15 @@ function recompute() {
         }
       }
     }
-    if (fee === null) fee = feeForCount(cnt, cl, rule);
+    if (fee === null) {
+      fee = feeForCount(cnt, cl, rule, {
+        monthIndex: mIdx,
+        monthBilledSoFar: mBilled,
+        timeSlot: r.timeSlot || '0900-1200',
+        isoDate,
+      });
+    }
+    monthBilledMap.set(ymKey, mBilled + Number(fee || 0));
     return {
       ...r,
       source: cl ? cl.source : '',

@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>自立賦能健康館・個案系統與出席統計整合系統</title>
-  <link rel="stylesheet" href="./style.css?v=20261224b" />
+  <link rel="stylesheet" href="./style.css?v=20261230c" />
 </head>
 <body>
   <div id="app-shell">
@@ -19,7 +19,7 @@
           <div class="brand-sub">自立賦能健康館出席統計系統（月結／每週出席／記帳單／停課公告）＋ 個案評估與體能進步成果整合</div>
         </div>
       </div>
-      <div class="topbar-actions"><span style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">🧪 示範沙盒（去識別化假資料）</span><button type="button" class="btn btn-outline" onclick="if(confirm('確定要重置示範假資料嗎？')){window.resetDemoSystem();location.reload();}">🔄 重置示範資料</button>
+      <div class="topbar-actions"><span style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;">🧪 離線示範沙盒（去識別化假資料）</span><button type="button" class="btn btn-outline btn-sm" onclick="if(confirm('確定要重置示範假資料嗎？')){window.resetDemoSystem();location.reload();}">🔄 重置示範資料</button>
         <span id="line-status-pill" class="status-pill" style="display:none !important;">偵測 LINE 狀態...</span>
         <span class="topbar-autosave-pill" title="每次點名、修改名單或編輯個案資料都會立即自動存檔">🟢 所有修改已自動存檔</span>
         <details class="topbar-adv" id="topbar-excel-menu">
@@ -52,6 +52,7 @@
       <button class="nav-tab" data-tab="ocr">📷 紙本表單辨識入檔 <span id="ocr-nav-badge" class="nav-badge hidden">0</span></button>
       <button class="nav-tab" data-tab="clients">👥 個案與主責名單</button>
       <button class="nav-tab" data-tab="exports">📦 匯出中心</button>
+      <button class="nav-tab" data-tab="manual">📖 操作手冊</button>
       <button class="nav-tab" data-tab="faq">💡 我猜你會遇到的問題</button>
     </nav>
 
@@ -141,7 +142,7 @@
             <div class="home-case-quick">
               <label for="home-case-search">🔎 快速直達指定個案檔案：</label>
               <div class="home-case-search-row">
-                <input type="text" id="home-case-search" list="home-client-datalist" placeholder="輸入個案姓名（例：個案 A（示範）、學員01）..." autocomplete="off" />
+                <input type="text" id="home-case-search" list="home-client-datalist" placeholder="輸入個案姓名（例：郭芳利、高荷生）..." autocomplete="off" />
                 <datalist id="home-client-datalist"></datalist>
                 <button type="button" class="btn btn-primary btn-sm" id="home-jump-case">開啟個案檔</button>
                 <button type="button" class="btn btn-outline btn-sm" id="home-jump-prog">🌟 進步成果</button>
@@ -406,7 +407,7 @@
 
       <!-- ==================== TAB: INTEGRATED CASE SYSTEM ==================== -->
       <section id="tab-cases" class="tab-panel tab-cases-panel">
-        <iframe id="case-system-frame" src="./case-system.html?v=20261224b" title="自立賦能健康館個案系統"></iframe>
+        <iframe id="case-system-frame" src="./case-system.html?v=20261231b" title="自立賦能健康館個案系統"></iframe>
       </section>
 
       <!-- ==================== TAB 2: MONTHLY SETTLEMENT & STATS ==================== -->
@@ -1014,7 +1015,7 @@
           <div id="ls-manual-box" class="ls-subbox hidden" style="margin-bottom:8px;">
             <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#0f5c5c;">🧪 手動貼上任意 LINE 訊息（即時測試 AI 請假辨識＋擬答＋一鍵入出席系統）</div>
             <div class="ls-manual-grid">
-              <input type="text" id="ls-manual-chat" placeholder="傳訊者／聊天室名稱（例如：家屬 A 或 學員01）" />
+              <input type="text" id="ls-manual-chat" placeholder="傳訊者／聊天室名稱（例如：Tammy（周武雄） 或 行愛賦能服務組）" />
               <input type="text" id="ls-manual-msg" placeholder="貼上訊息內容（例如：老師不好意思，爸爸明天要回診要請假一次，可以改週五下午補課嗎？）" />
               <button type="button" id="btn-ls-manual-run" class="btn btn-primary btn-sm">✨ 立即 AI 判讀與擬答</button>
             </div>
@@ -1235,11 +1236,12 @@
           <div class="ocr-cfg-row">
             <input type="password" id="ocr-api-key" placeholder="貼上 Google Gemini API Key（免費申請：aistudio.google.com/apikey）" />
             <select id="ocr-model-sel">
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（推薦・超快免費額度高）</option>
-              <option value="gemini-3.5-flash">gemini-3.5-flash（複雜手寫／多頁 PDF 高精準）</option>
-              <option value="gemini-flash-latest">gemini-flash-latest（自動備援）</option>
+              <option value="ollama:qwen2.5vl:7b">🔒 本機免費離線 AI：qwen2.5vl:7b（無限張數・零個資外洩）</option>
+              <option value="gemini-3.5-flash-lite">☁️ 雲端 Gemini：gemini-3.5-flash-lite（超快・支援 PDF）</option>
+              <option value="gemini-3.5-flash">☁️ 雲端 Gemini：gemini-3.5-flash（複雜草寫／多頁 PDF）</option>
+              <option value="gemini-flash-latest">☁️ 雲端 Gemini：gemini-flash-latest（自動備援）</option>
             </select>
-            <button type="button" id="btn-save-ocr-cfg" class="btn btn-primary btn-sm">💾 儲存金鑰</button>
+            <button type="button" id="btn-save-ocr-cfg" class="btn btn-primary btn-sm">💾 儲存設定</button>
             <a href="https://aistudio.google.com/apikey" target="_blank" class="btn btn-outline btn-sm" style="text-decoration:none;">🔑 免費取得金鑰</a>
           </div>
         </div>
@@ -1998,6 +2000,7 @@
 
         <!-- 4 Category Export Grid -->
         <div class="expc-cat-grid">
+          <!-- 1. 個案與臨床主檔 -->
           <div class="card expc-cat-card">
             <div class="expc-cat-head">
               <span class="expc-cat-ico teal">📁</span>
@@ -2022,6 +2025,7 @@
             </div>
           </div>
 
+          <!-- 2. 出席、月結與收費帳務 -->
           <div class="card expc-cat-card">
             <div class="expc-cat-head">
               <span class="expc-cat-ico blue">📊</span>
@@ -2058,6 +2062,7 @@
             </div>
           </div>
 
+          <!-- 3. 公告文件與個案成長成果 -->
           <div class="card expc-cat-card">
             <div class="expc-cat-head">
               <span class="expc-cat-ico rose">🖨️</span>
@@ -2106,6 +2111,11 @@
             </table>
           </div>
         </div>
+      </section>
+
+      <!-- ==================== TAB MANUAL: 圖文操作手冊（內嵌直接閱讀） ==================== -->
+      <section id="tab-manual" class="tab-panel tab-cases-panel">
+        <iframe id="manual-frame" data-src="./manual.html?v=20261230c" title="自立賦能健康館整合系統操作手冊"></iframe>
       </section>
 
       <!-- ==================== TAB FAQ: 我猜你會遇到的問題 ==================== -->
@@ -2197,7 +2207,7 @@
         </div>
         <div class="form-row" style="display:none !important;">
           <label>LINE 私訊稱呼</label>
-          <input type="text" id="cli-form-greeting" placeholder="例如：個案 A（示範） 學員／家屬您好：" />
+          <input type="text" id="cli-form-greeting" placeholder="例如：王恭慧 學員／家屬您好：" />
         </div>
         <div class="form-row">
           <label>個別計費模式</label>
@@ -2549,6 +2559,10 @@
         <div class="form-row">
           <label style="font-weight:700;">選擇自費計費模式（即時套用於出席統計、月結報表、行愛記帳單與 Excel 匯出）：</label>
           <div class="rehab-mode-cards" id="abm-mode-cards">
+            <button type="button" class="rbm-card" data-abm="custom_text">
+              <strong>✍️ 純文字敘述計費（彈性自訂）</strong>
+              <small>不受限次計或小時計費，用白話寫清楚怎麼算（包月、套票、月封頂、混合制皆可），系統解析後自動執行</small>
+            </button>
             <button type="button" class="rbm-card" data-abm="tiered">
               <strong>📊 階梯次數計費（預設）</strong>
               <small>依個人跨月累計次數套用不同費率（例如：第1次 $2,400、第2–12次 $2,500、第13次起 $2,200）</small>
@@ -2562,6 +2576,27 @@
               <small>分別設定「行愛住民」與「外部社區」之單次收費金額</small>
             </button>
           </div>
+        </div>
+
+        <!-- Plain-text custom rule editor -->
+        <div id="abm-panel-custom" class="hidden" style="margin-top:12px;">
+          <div class="form-row">
+            <label style="font-weight:700;">用白話敘述您的收費方式（寫清楚對象、計費單位與金額即可）：</label>
+            <textarea id="abm-custom-text" rows="4" placeholder="例如：行愛住民每月包月固定15000元不限次數；外部學員第1次免費體驗，第2次起每次2400元，單月最高收18000元"></textarea>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 10px;">
+            <span class="muted" style="font-size:12.5px;">快速帶入範例：</span>
+            <button type="button" class="btn btn-outline btn-xs abm-ex-btn" data-ex="行愛住民每月包月固定15000元不限次數；外部學員第1次免費體驗，第2次起每次2400元，單月最高收18000元">包月＋外部封頂</button>
+            <button type="button" class="btn btn-outline btn-xs abm-ex-btn" data-ex="每月月費12000元含8次，第9次起每次加收1200元">月費含次超次加收</button>
+            <button type="button" class="btn btn-outline btn-xs abm-ex-btn" data-ex="買10堂送2堂套票共24000元，每期第1次一次入帳">10堂送2堂套票</button>
+            <button type="button" class="btn btn-outline btn-xs abm-ex-btn" data-ex="按小時計費每小時800元，單月上限16000元">按小時計費＋上限</button>
+            <button type="button" class="btn btn-outline btn-xs abm-ex-btn" data-ex="上午班每次2200元，下午班每次2500元，前1次免費體驗">上午／下午不同價</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" id="btn-abm-parse" class="btn btn-primary btn-sm">🔍 解析規則並試算預覽</button>
+            <span id="abm-parse-status" class="muted" style="font-size:12.5px;">寫完文字後請先按「解析規則並試算預覽」，確認下方試算無誤再儲存套用。</span>
+          </div>
+          <div id="abm-parsed-box" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:8px;background:#f0fdfa;border:1px solid #99f6e4;font-size:13.5px;line-height:1.6;"></div>
         </div>
 
         <!-- Tiered editor -->
@@ -2731,17 +2766,18 @@
     </div>
   </div>
 
-  <script src="./portal/core.js?v=20261229a"></script>
-  <script src="./portal/checkin.js?v=20261229a"></script>
-  <script src="./portal/stats_billing.js?v=20261229a"></script>
-  <script src="./portal/notice_line.js?v=20261229a"></script>
-  <script src="./portal/clients_modals.js?v=20261229a"></script>
-  <script src="./portal/home_main.js?v=20261229a"></script>
-  <script src="./line_smart.js?v=20261229a"></script>
-  <script src="./ocr.js?v=20261229a"></script>
-  <script src="./ocr_extended.js?v=20261229a"></script>
-  <script src="./subhub.js?v=20261229a"></script>
-  <script src="./case-wizard.js?v=20261229a"></script>
-  <script src="./case-faq.js?v=20261229a"></script>
+  <script src="./portal/core.js?v=20261230a"></script>
+  <script src="./portal/checkin.js?v=20261230a"></script>
+  <script src="./portal/stats_billing.js?v=20261230a"></script>
+  <script src="./portal/notice_line.js?v=20261230a"></script>
+  <script src="./portal/clients_modals.js?v=20261230b"></script>
+  <script src="./portal/home_main.js?v=20261230b"></script>
+  <script src="./line_smart.js?v=20261216i"></script>
+  <script src="./ocr.js?v=20261230c"></script>
+  <script src="./ocr_extended.js?v=20261216i"></script>
+  <script src="./subhub.js?v=20261216i"></script>
+  <script src="./case-wizard.js?v=20261230c"></script>
+  <script src="./case-faq.js?v=20261230c"></script>
+  <script src="./ai-assistant.js?v=20261231f"></script>
 </body>
 </html>

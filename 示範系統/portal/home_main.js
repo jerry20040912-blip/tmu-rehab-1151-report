@@ -363,6 +363,8 @@ function bindEvents() {
       }
     } else if (msg.type === 'open-new-case-wizard') {
       openNewCaseWizard();
+    } else if (msg.type === 'open-manual') {
+      switchMainTab('manual');
     } else if (msg.type === 'case-saved' && msg.name) {
       // Silently keep attendance roster aware if brand-new case was added
       if (state.db && !state.clientMap.has(msg.name)) {
@@ -1387,6 +1389,7 @@ function bindEvents() {
 
   // Attendance self-pay billing mode modal
   let abmDraft = getDefaultBillingRule();
+  let abmLastParsedText = '';
   function renderAbmTiers() {
     const tb = $('#abm-tiers-body');
     if (!tb) return;
@@ -1399,8 +1402,41 @@ function bindEvents() {
         <td class="center"><button type="button" class="btn btn-ghost btn-xs abm-t-del" data-i="${i}" style="color:var(--danger);">✕</button></td>
       </tr>`).join('');
   }
+  function simulateMonthTotals(source, rule, visitCount, slot = '0900-1200') {
+    let sum = 0;
+    const each = [];
+    for (let i = 1; i <= visitCount; i++) {
+      const f = feeForCount(i, { source }, rule, {
+        source,
+        monthIndex: i,
+        monthBilledSoFar: sum,
+        timeSlot: slot,
+        isoDate: '2026-12-15',
+      });
+      sum += f;
+      each.push(f);
+    }
+    return { sum, each };
+  }
+  function renderAbmParsedBox() {
+    const box = $('#abm-parsed-box');
+    if (!box) return;
+    if (abmDraft.mode !== 'custom_text' || !abmDraft.customPlan) {
+      box.classList.add('hidden');
+      return;
+    }
+    const p = abmDraft.customPlan;
+    const engineTag = p.parser === 'gemini' ? 'Gemini AI 解析' : '本機離線引擎解析';
+    const warns = (p.warnings || []).filter(Boolean);
+    box.classList.remove('hidden');
+    box.innerHTML = `
+      <div><strong>✅ 系統理解結果（${engineTag}）：</strong>${esc(p.summary || '已完成規則解析')}</div>
+      ${warns.length ? `<div style="margin-top:6px;color:#b45309;font-weight:600;">⚠️ 提醒：${warns.map(esc).join('；')}</div>` : ''}
+    `;
+  }
   function refreshAbmUi() {
     $$('#abm-mode-cards .rbm-card').forEach((b) => b.classList.toggle('active', b.dataset.abm === abmDraft.mode));
+    $('#abm-panel-custom')?.classList.toggle('hidden', abmDraft.mode !== 'custom_text');
     $('#abm-panel-tiered')?.classList.toggle('hidden', abmDraft.mode !== 'tiered');
     $('#abm-panel-flat')?.classList.toggle('hidden', abmDraft.mode !== 'flat');
     $('#abm-panel-source')?.classList.toggle('hidden', abmDraft.mode !== 'by_source');
@@ -1409,7 +1445,36 @@ function bindEvents() {
       '行愛住民': Number($('#abm-src-res').value || 0),
       '外部': Number($('#abm-src-ext').value || 0),
     };
+    abmDraft.customText = ($('#abm-custom-text')?.value || '').trim();
     abmDraft.rehabSubsidyEnabled = false;
+    renderAbmParsedBox();
+
+    if (abmDraft.mode === 'custom_text') {
+      if (!abmDraft.customPlan) {
+        $('#abm-preview').innerHTML = `<div class="muted">請在上方輸入收費敘述後，按「🔍 解析規則並試算預覽」查看試算結果。</div>`;
+        return;
+      }
+      const r13 = simulateMonthTotals('行愛住民', abmDraft, 13);
+      const e13 = simulateMonthTotals('外部', abmDraft, 13);
+      const r8 = simulateMonthTotals('行愛住民', abmDraft, 8);
+      const e8 = simulateMonthTotals('外部', abmDraft, 8);
+      $('#abm-preview').innerHTML = `
+        <div style="font-weight:700;margin-bottom:6px;">⚡ 即時試算預覽（模擬單月來 1／2／8／13 次，上午 0900-1200）：</div>
+        <div class="rehab-sim-chips">
+          <span>行愛第1次 → <strong>$${fmtNum(r13.each[0])}</strong></span>
+          <span>第2次 → <strong>$${fmtNum(r13.each[1])}</strong></span>
+          <span>當月來8次合計 → <strong>$${fmtNum(r8.sum)}</strong></span>
+          <span>當月來13次合計 → <strong>$${fmtNum(r13.sum)}</strong></span>
+        </div>
+        <div class="rehab-sim-chips" style="margin-top:5px;">
+          <span>外部第1次 → <strong>$${fmtNum(e13.each[0])}</strong></span>
+          <span>第2次 → <strong>$${fmtNum(e13.each[1])}</strong></span>
+          <span>當月來8次合計 → <strong>$${fmtNum(e8.sum)}</strong></span>
+          <span>當月來13次合計 → <strong>$${fmtNum(e13.sum)}</strong></span>
+        </div>
+      `;
+      return;
+    }
 
     const sampleRes = [1, 5, 13].map((n) => `<span>行愛第${n}次 → <strong>$${fmtNum(feeForCount(n, { source: '行愛住民' }, abmDraft))}</strong></span>`).join('');
     const sampleExt = [1, 5, 13].map((n) => `<span>外部第${n}次 → <strong>$${fmtNum(feeForCount(n, { source: '外部' }, abmDraft))}</strong></span>`).join('');
@@ -1419,6 +1484,25 @@ function bindEvents() {
       <div class="rehab-sim-chips" style="margin-top:5px;">${sampleExt}</div>
     `;
   }
+  async function parseAbmCustomText() {
+    const txt = ($('#abm-custom-text')?.value || '').trim();
+    if (!txt) { showToast('請先輸入收費方式敘述文字', 'error'); return false; }
+    const st = $('#abm-parse-status');
+    if (st) st.textContent = '⏳ 正在解析收費規則...';
+    try {
+      const res = await api('/api/billing-rule/parse', 'POST', { text: txt });
+      abmDraft.customText = txt;
+      abmDraft.customPlan = res.plan;
+      abmLastParsedText = txt;
+      if (st) st.textContent = '✅ 解析完成！請確認下方系統理解結果與試算金額。';
+      refreshAbmUi();
+      return true;
+    } catch (err) {
+      if (st) st.textContent = `❌ 解析失敗：${err.message}`;
+      showToast(`解析失敗：${err.message}`, 'error', 5000);
+      return false;
+    }
+  }
   function openAttBillingModal() {
     const r = getBillingRule();
     abmDraft = JSON.parse(JSON.stringify(r));
@@ -1426,6 +1510,8 @@ function bindEvents() {
     $('#abm-flat-fee').value = abmDraft.flatFee ?? 2500;
     $('#abm-src-res').value = abmDraft.sourceFees?.['行愛住民'] ?? 2200;
     $('#abm-src-ext').value = abmDraft.sourceFees?.['外部'] ?? 2500;
+    if ($('#abm-custom-text')) $('#abm-custom-text').value = abmDraft.customText || '';
+    abmLastParsedText = abmDraft.customPlan ? (abmDraft.customText || '') : '';
     renderAbmTiers();
     refreshAbmUi();
     openModal('modal-att-billing-mode');
@@ -1435,6 +1521,19 @@ function bindEvents() {
     if (!b) return;
     abmDraft.mode = b.dataset.abm;
     refreshAbmUi();
+  });
+  $('#abm-panel-custom')?.addEventListener('click', (e) => {
+    const ex = e.target.closest('.abm-ex-btn');
+    if (!ex) return;
+    if ($('#abm-custom-text')) $('#abm-custom-text').value = ex.dataset.ex || '';
+    parseAbmCustomText();
+  });
+  $('#btn-abm-parse')?.addEventListener('click', () => { parseAbmCustomText(); });
+  $('#abm-custom-text')?.addEventListener('input', () => {
+    const st = $('#abm-parse-status');
+    if (st && ($('#abm-custom-text').value || '').trim() !== abmLastParsedText) {
+      st.textContent = '✏️ 內容已修改，請點「🔍 解析規則並試算預覽」更新計算規則。';
+    }
   });
   $('#btn-abm-add-tier')?.addEventListener('click', () => {
     const last = (abmDraft.tiers || [])[abmDraft.tiers.length - 1];
@@ -1469,11 +1568,21 @@ function bindEvents() {
     $('#abm-flat-fee').value = abmDraft.flatFee;
     $('#abm-src-res').value = abmDraft.sourceFees['行愛住民'];
     $('#abm-src-ext').value = abmDraft.sourceFees['外部'];
+    if ($('#abm-custom-text')) $('#abm-custom-text').value = '';
+    abmLastParsedText = '';
     renderAbmTiers();
     refreshAbmUi();
   });
   $('#btn-abm-save')?.addEventListener('click', async () => {
     refreshAbmUi();
+    if (abmDraft.mode === 'custom_text') {
+      const curTxt = ($('#abm-custom-text')?.value || '').trim();
+      if (!curTxt) return showToast('請先輸入純文字收費敘述', 'error');
+      if (!abmDraft.customPlan || curTxt !== abmLastParsedText) {
+        const ok = await parseAbmCustomText();
+        if (!ok) return;
+      }
+    }
     try {
       const res = await api('/api/billing-rule', 'PUT', abmDraft);
       state.db = res.db;

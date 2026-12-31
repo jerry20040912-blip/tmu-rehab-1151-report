@@ -9,7 +9,10 @@
 </head>
 <body>
 <aside>
-  <div class="brand">自立賦能健康館<small>個案系統・體能進步成果整合版</small></div>
+  <div class="brand">
+    <span>自立賦能健康館</span><small>個案系統・體能進步成果整合版</small>
+    <button type="button" id="btnCaseOpenManual" title="直接開啟圖文操作手冊" style="border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.15);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">📖 手冊</button>
+  </div>
   <div class="side-tools">
     <button class="btn primary" id="btnNew" type="button">＋ 新增個案</button>
     <input id="search" type="search" placeholder="搜尋姓名" autocomplete="off">
@@ -270,12 +273,21 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="./cases/core.js?v=20261229a"></script>
-<script src="./cases/forms.js?v=20261229a"></script>
-<script src="./cases/progress.js?v=20261229a"></script>
-<script src="./cases/wrapped.js?v=20261229a"></script>
-<script src="./cases/main.js?v=20261229a"></script>
-<script src="./cases/faq.js?v=20261229a"></script>
-<script src="./case-wizard.js?v=20261229a"></script>
+<script src="./cases/core.js?v=20261224c"></script>
+<script src="./cases/forms.js?v=20261224c"></script>
+<script src="./cases/progress.js?v=20261224c"></script>
+<script src="./cases/wrapped.js?v=20261224c"></script>
+<script src="./cases/main.js?v=20261231b"></script>
+<script src="./cases/faq.js?v=20261230c"></script>
+<script src="./case-wizard.js?v=20261230c"></script>
+<script>
+document.getElementById('btnCaseOpenManual')?.addEventListener('click', function () {
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: 'open-manual' }, '*');
+  } else {
+    window.open('./manual.html', '_blank', 'noopener');
+  }
+});
+</script>
 </body>
 </html>
