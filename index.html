@@ -2,32 +2,209 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=./1151實習專案簡報_B908112046_林哲立.html" />
-  <title>1151實習專案簡報｜林哲立 B908112046</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1151 實習專案成果總入口｜林哲立 B908112046</title>
   <style>
-    body { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: #0f3d38; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
-    .box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 16px; padding: 30px 34px; max-width: 640px; text-align: center; }
-    h2 { margin: 0 0 10px; font-size: 22px; }
-    p { margin: 0 0 18px; color: #d1fae5; font-size: 15px; line-height: 1.6; }
-    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    a { display: inline-block; padding: 10px 18px; border-radius: 8px; background: #0d9488; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
-    a.sec { background: #0369a1; }
-    a.warm { background: #c2410c; }
-    a.ghost { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); }
+    :root {
+      --teal-950: #062825;
+      --teal-900: #0b3b36;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-400: #2dd4bf;
+      --amber: #ea580c;
+      --sky: #0284c7;
+      --card-bg: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text: #f0fdfa;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(13, 148, 136, 0.35), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(2, 132, 199, 0.25), transparent 45%),
+        linear-gradient(155deg, #072220 0%, #0b3230 55%, #07191d 100%);
+      padding: 32px 18px 48px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .hero {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(12px);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #99f6e4;
+      font-size: 12px; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px;
+      letter-spacing: 0.5px; margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(22px, 3.2vw, 30px); line-height: 1.3; font-weight: 900; }
+    .sub { margin: 0 0 14px; color: #ccfbf1; font-size: 15px; line-height: 1.65; }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 10px 18px;
+      font-size: 13px; color: var(--muted);
+      padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .section-title {
+      font-size: 14px; font-weight: 800; letter-spacing: 0.8px;
+      color: #99f6e4; margin: 22px 0 12px 4px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(45, 212, 191, 0.6);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .card.featured {
+      background: linear-gradient(145deg, rgba(13, 148, 136, 0.28), rgba(255, 255, 255, 0.06));
+      border-color: rgba(45, 212, 191, 0.55);
+    }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+      background: rgba(255,255,255,0.12); color: #e2e8f0;
+    }
+    .tag.main { background: #0d9488; color: #fff; }
+    .tag.sys { background: #0284c7; color: #fff; }
+    .tag.poster { background: #c2410c; color: #fff; }
+    .tag.doc { background: #7c3aed; color: #fff; }
+    .card h2 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
+    .card p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 800; text-decoration: none;
+      color: #fff; background: var(--teal-600);
+      transition: filter 0.15s;
+    }
+    .btn:hover { filter: brightness(1.12); }
+    .btn.sky { background: var(--sky); }
+    .btn.amber { background: var(--amber); }
+    .btn.purple { background: #7c3aed; }
+    .btn.ghost {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      font-weight: 700;
+    }
+    footer {
+      margin-top: 30px; text-align: center;
+      font-size: 12.5px; color: #94a3b8; line-height: 1.7;
+    }
+    footer a { color: #5eead4; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>1151 實習專案簡報、A1 學術海報與整合系統示範</h2>
-    <p>北醫大健康股份有限公司／賦能服務部－自立賦能健康館｜林哲立（B908112046）<br/>正在前往最新版 22 頁整合互動式 HTML 簡報，若未自動跳轉請點擊下方連結：</p>
-    <div class="links">
-      <a href="./1151實習專案簡報_B908112046_林哲立.html">📊 開啟 22 頁整合互動簡報</a>
-      <a class="sec" href="./示範系統/index.html">🖥️ 進入最新版離線示範系統</a>
-      <a class="warm" href="./海報/B908112046林哲立_A1海報預覽.png">🖼️ 預覽 A1 學術海報</a>
-      <a class="ghost" href="./海報/B908112046林哲立.pdf">📄 檢視 A1 海報 PDF</a>
-      <a class="ghost" href="./1151實習專案簡報_B908112046_林哲立.pptx">📥 下載零變形 35 頁 PPT 簡報</a>
-      <a class="ghost" href="./海報/B908112046林哲立.pptx">📥 下載 A1 海報 PPT</a>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">臺北醫學大學 醫務管理學系｜1151 實習專案成果網站</div>
+      <h1>社區復健實務運作與本地優先整合資訊系統之建置專案</h1>
+      <p class="sub">以 <strong>北醫大健康股份有限公司／賦能服務部－自立賦能健康館</strong> 為例，完整收錄互動式 HTML 簡報、A1 學術海報互動檢視頁、去識別化離線示範系統與系統圖文操作手冊。</p>
+      <div class="meta">
+        <span>👤 報告學生：林哲立（B908112046）</span>
+        <span>🎓 指導教授：張偉斌 老師、黃國哲 老師</span>
+        <span>📅 實習期間：115/09/14 – 115/12/31</span>
+        <span>🔒 全站 100% 去識別化・零真實個資</span>
+      </div>
+    </section>
+
+    <div class="section-title">📊 互動式簡報（HTML 網頁直開 / PPTX 下載）</div>
+    <div class="grid">
+      <article class="card featured">
+        <div>
+          <span class="tag main">推薦主版本・22 頁整合完整版</span>
+          <h2>1151 實習專案整合完整版簡報</h2>
+          <p>融合實習現場故事、實機系統互動頁籤、AI 工具四階進化、終端機實拍、三層資安分流與醫管應用；並附 35 頁零變形 16:9 簡報檔（含完整講稿）。</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="./1151實習專案簡報_B908112046_林哲立.html">▶ 開啟互動 HTML 簡報</a>
+          <a class="btn ghost" href="./1151實習專案簡報_B908112046_林哲立.pptx" download>📥 下載 PPTX</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">專題焦點版・HTML</span>
+          <h2>AI 工具進化與醫務管理應用版簡報</h2>
+          <p>聚焦 Antigravity CLI、Ollama 離線視覺模型與 Gemini 雲端模型的實戰演進、醫管四大價值與實務治理邊界，與整合版並存供對照瀏覽。</p>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="./1151實習專案簡報_AI進化與醫管應用版_B908112046_林哲立.html">▶ 開啟 AI 專題版 HTML</a>
+        </div>
+      </article>
     </div>
+
+    <div class="section-title">🖥️ 實機示範系統、A1 學術海報與操作手冊</div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="tag sys">可實機操作・純前端去識別化沙盒</span>
+          <h2>自立賦能健康館整合系統示範</h2>
+          <p>免安裝即可直接體驗：右側並排 AI 小幫手（即時算出席率／收入／飲水／體能排行＋一鍵直達）、離線紙本 OCR 辨識、純文字收費規則解析與個案追蹤系統。</p>
+        </div>
+        <div class="actions">
+          <a class="btn sky" href="./示範系統/index.html">🖥️ 進入整合示範系統</a>
+          <a class="btn ghost" href="./示範系統/case-system.html">📂 個案系統頁</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag poster">ISO A1 直式・可縮放互動網頁</span>
+          <h2>A1 學術海報（59.4 × 84.1 cm）</h2>
+          <p>支援網頁平滑縮放、拖曳平移與四大區塊一鍵放大閱讀；同步提供印刷用高解析 PDF 與原生可編輯 PowerPoint 原始檔。</p>
+        </div>
+        <div class="actions">
+          <a class="btn amber" href="./海報/index.html">🔍 開啟互動海報網頁</a>
+          <a class="btn ghost" href="./海報/B908112046林哲立.pdf" target="_blank" rel="noopener">📄 PDF</a>
+          <a class="btn ghost" href="./海報/B908112046林哲立.pptx" download>📥 PPTX</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag doc">系統永續交接・圖文操作手冊</span>
+          <h2>《自立賦能健康館整合系統》圖文操作手冊</h2>
+          <p>以第一線行政同仁角度編寫，按「如果我要做⋯⋯要去哪裡按」分類，涵蓋系統啟動、點名計費、紙本掃描、PowerShell 排解與離線 AI 使用步驟。</p>
+        </div>
+        <div class="actions">
+          <a class="btn purple" href="./《自立賦能健康館整合系統》圖文操作手冊.html">📘 開啟獨立版手冊 HTML</a>
+          <a class="btn ghost" href="./示範系統/manual.html">系統內嵌版</a>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      <div>本頁面僅包含去識別化示範資料與公開專案成果，符合《個人資料保護法》第 6 條規範。</div>
+      <div>
+        <a href="https://jerry20040912-blip.github.io/lin-zheli-card/">👤 林哲立個人數位名片</a> ·
+        <a href="https://github.com/jerry20040912-blip/tmu-rehab-1151-report">GitHub Repository</a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>

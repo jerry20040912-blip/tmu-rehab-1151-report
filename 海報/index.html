@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1 學術海報互動瀏覽｜林哲立 B908112046｜1151 實習專案</title>
+  <style>
+    :root {
+      --teal-900: #0b3b36;
+      --teal-800: #0f514b;
+      --teal-600: #0d9488;
+      --teal-100: #ccfbf1;
+      --bg: #0c1718;
+      --panel: rgba(15, 32, 34, 0.92);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f0fdfa;
+      --muted: #99f6e4;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg); color: var(--text);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid var(--border);
+      color: #fff; text-decoration: none; font-size: 13px; font-weight: 700;
+      transition: background 0.15s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.2); }
+    .title-wrap h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.3px; }
+    .title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--muted); opacity: 0.9; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .btn, .dl-link {
+      appearance: none; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08); color: #fff;
+      padding: 6px 11px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover, .dl-link:hover { background: rgba(13, 148, 136, 0.35); border-color: rgba(45, 212, 191, 0.6); }
+    .btn.active { background: var(--teal-600); border-color: #2dd4bf; }
+    .dl-link.primary { background: var(--teal-600); border-color: #2dd4bf; }
+    .dl-link.primary:hover { background: #0f766e; }
+    .zoom-readout {
+      min-width: 56px; text-align: center;
+      font-size: 13px; font-weight: 800; color: var(--teal-100);
+      background: rgba(0,0,0,0.25); padding: 6px 8px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .sep { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
+    main {
+      flex: 1; position: relative; overflow: auto;
+      display: flex; justify-content: center; align-items: flex-start;
+      padding: 20px;
+      cursor: grab;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(13, 148, 136, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(3, 105, 161, 0.14), transparent 45%),
+        #0c1718;
+      -webkit-overflow-scrolling: touch;
+    }
+    main.dragging { cursor: grabbing; user-select: none; }
+    .stage {
+      position: relative;
+      transform-origin: top center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.12);
+      border-radius: 6px;
+      background: #fff;
+      line-height: 0;
+    }
+    .stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    footer {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 7px 16px;
+      font-size: 12px; color: #cbd5e1;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .jump-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .jump-btn {
+      background: rgba(255,255,255,0.07); color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    }
+    .jump-btn:hover { background: rgba(13, 148, 136, 0.35); color: #fff; }
+    @media (max-width: 720px) {
+      header { padding: 8px 10px; }
+      .title-wrap p { display: none; }
+      .sep { display: none; }
+      main { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a class="back-btn" href="../index.html">← 專案首頁</a>
+      <div class="title-wrap">
+        <h1>A1 學術海報互動瀏覽（59.4 × 84.1 cm）</h1>
+        <p>林哲立 B908112046｜北醫醫管系 1151 實習專案｜自立賦能健康館</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="btnOut" title="縮小 (-)">－</button>
+      <span class="zoom-readout" id="zoomLabel">適配</span>
+      <button class="btn" id="btnIn" title="放大 (+)">＋</button>
+      <button class="btn active" id="btnFitH" title="整張海報全覽 (0)">全頁</button>
+      <button class="btn" id="btnFitW" title="符合螢幕寬度放大閱讀 (W)">適寬閱讀</button>
+      <button class="btn" id="btnOrig" title="原始高解析度 100% (1)">100%</button>
+      <span class="sep"></span>
+      <a class="dl-link primary" href="./B908112046林哲立.pdf" target="_blank" rel="noopener">📄 印刷 PDF</a>
+      <a class="dl-link" href="./B908112046林哲立.pptx" download>📥 下載 PPTX</a>
+      <a class="dl-link" href="./B908112046林哲立_A1海報預覽.png" target="_blank" rel="noopener">🖼️ 原圖</a>
+    </div>
+  </header>
+
+  <main id="viewport">
+    <div class="stage" id="stage">
+      <img id="posterImg" src="./B908112046林哲立_A1海報預覽.png" alt="1151 實習專案 A1 學術海報：以 AI 工具輔助建置社區復健本地優先整合資訊系統與醫務管理應用（林哲立 B908112046）" />
+    </div>
+  </main>
+
+  <footer>
+    <div class="jump-bar">
+      <span>快速定位（自動放大閱讀）：</span>
+      <button class="jump-btn" data-y="0">① 標題與研究背景</button>
+      <button class="jump-btn" data-y="0.28">② AI 工具與工程方法</button>
+      <button class="jump-btn" data-y="0.58">③ 系統交付與三層分流</button>
+      <button class="jump-btn" data-y="0.86">④ 醫管價值與治理反思</button>
+    </div>
+    <div>操作提示：雙擊海報切換放大／全頁 · 拖曳可平移 · 按住 Ctrl + 滾輪縮放</div>
+  </footer>
+
+  <script>
+    (function () {
+      const viewport = document.getElementById('viewport');
+      const stage = document.getElementById('stage');
+      const img = document.getElementById('posterImg');
+      const zoomLabel = document.getElementById('zoomLabel');
+      const btnFitH = document.getElementById('btnFitH');
+      const btnFitW = document.getElementById('btnFitW');
+      const btnOrig = document.getElementById('btnOrig');
+
+      let natW = 1122;
+      let natH = 1587;
+      let scale = 1;
+      let mode = 'fitH';
+
+      function setActive(activeBtn) {
+        [btnFitH, btnFitW, btnOrig].forEach(b => b.classList.remove('active'));
+        if (activeBtn) activeBtn.classList.add('active');
+      }
+
+      function applyScale(newScale, keepMode) {
+        scale = Math.max(0.25, Math.min(3.5, newScale));
+        stage.style.width = Math.round(natW * scale) + 'px';
+        zoomLabel.textContent = Math.round(scale * 100) + '%';
+        if (!keepMode) { mode = 'custom'; setActive(null); }
+      }
+
+      function fitHeight() {
+        const availH = Math.max(240, viewport.clientHeight - 40);
+        const availW = Math.max(240, viewport.clientWidth - 40);
+        const s = Math.min(availH / natH, availW / natW);
+        mode = 'fitH';
+        setActive(btnFitH);
+        applyScale(s, true);
+        viewport.scrollTo({ top: 0, left: 0 });
+      }
+
+      function fitWidth() {
+        const availW = Math.max(280, viewport.clientWidth - 48);
+        const s = availW / natW;
+        mode = 'fitW';
+        setActive(btnFitW);
+        applyScale(s, true);
+      }
+
+      function origSize() {
+        mode = 'orig';
+        setActive(btnOrig);
+        applyScale(1, true);
+      }
+
+      img.addEventListener('load', () => {
+        if (img.naturalWidth) { natW = img.naturalWidth; natH = img.naturalHeight; }
+        fitHeight();
+      });
+      if (img.complete && img.naturalWidth) {
+        natW = img.naturalWidth; natH = img.naturalHeight;
+        fitHeight();
+      }
+
+      document.getElementById('btnIn').addEventListener('click', () => applyScale(scale * 1.2));
+      document.getElementById('btnOut').addEventListener('click', () => applyScale(scale / 1.2));
+      btnFitH.addEventListener('click', fitHeight);
+      btnFitW.addEventListener('click', fitWidth);
+      btnOrig.addEventListener('click', origSize);
+
+      // Quick jump buttons
+      document.querySelectorAll('.jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ratio = parseFloat(btn.dataset.y || '0');
+          if (scale < (viewport.clientWidth - 48) / natW * 0.95) {
+            fitWidth();
+          }
+          requestAnimationFrame(() => {
+            const targetY = Math.max(0, stage.scrollHeight * ratio - 24);
+            viewport.scrollTo({ top: targetY, behavior: 'smooth' });
+          });
+        });
+      });
+
+      // Double click toggle fitHeight <-> fitWidth
+      stage.addEventListener('dblclick', (e) => {
+        if (mode === 'fitH') {
+          const rect = stage.getBoundingClientRect();
+          const relY = (e.clientY - rect.top) / rect.height;
+          fitWidth();
+          requestAnimationFrame(() => {
+            viewport.scrollTop = Math.max(0, stage.scrollHeight * relY - viewport.clientHeight * 0.35);
+          });
+        } else {
+          fitHeight();
+        }
+      });
+
+      // Ctrl + Wheel zoom
+      viewport.addEventListener('wheel', (e) => {
+        if (e.ctrlKey) {
+          e.preventDefault();
+          applyScale(e.deltaY < 0 ? scale * 1.12 : scale / 1.12);
+        }
+      }, { passive: false });
+
+      // Drag to pan
+      let dragging = false, startX = 0, startY = 0, startSL = 0, startST = 0;
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        dragging = true;
+        viewport.classList.add('dragging');
+        startX = e.clientX; startY = e.clientY;
+        startSL = viewport.scrollLeft; startST = viewport.scrollTop;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        viewport.scrollLeft = startSL - (e.clientX - startX);
+        viewport.scrollTop = startST - (e.clientY - startY);
+      });
+      window.addEventListener('mouseup', () => {
+        dragging = false;
+        viewport.classList.remove('dragging');
+      });
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (e.key === '+' || e.key === '=') applyScale(scale * 1.18);
+        else if (e.key === '-') applyScale(scale / 1.18);
+        else if (e.key === '0') fitHeight();
+        else if (e.key.toLowerCase() === 'w') fitWidth();
+        else if (e.key === '1') origSize();
+      });
+
+      window.addEventListener('resize', () => {
+        if (mode === 'fitH') fitHeight();
+        else if (mode === 'fitW') fitWidth();
+      });
+    })();
+  </script>
+</body>
+</html>
